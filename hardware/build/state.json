@@ -1,0 +1,31 @@
+{
+ "schUuid": "d70196fcc8972824",
+ "schName": "底座原理图",
+ "pages": [
+  {
+   "index": 0,
+   "uuid": "98625264239360b6",
+   "name": "01-电源与接口"
+  },
+  {
+   "index": 1,
+   "uuid": "f5dc3427581f7c3e",
+   "name": "02-主控MCU"
+  },
+  {
+   "index": 2,
+   "uuid": "79be639901aac014",
+   "name": "03-线圈驱动"
+  },
+  {
+   "index": 3,
+   "uuid": "f91692ca796e1b32",
+   "name": "04-霍尔传感"
+  }
+ ],
+ "steps": [
+  "deleted schematic 底座原理图",
+  "created schematic"
+ ],
+ "pageInfo": "{\"itemType\":\"Schematic Page\",\"uuid\":\"98625264239360b6\",\"name\":\"01-电源与接口\",\"parentSchematicUuid\":\"d70196fcc8972824\",\"titleBlockData\":{\"Symbol\":{\"showTitle\":false,\"showValue\":false,\"value\":\"Drawing-Symbol_A4\"},\"Company\":{\"showTitle\":false,\"showValue\":false,\"value\":\"嘉立创EDA\"},\"Drawed\":{\"showTitle\":false,\"showValue\":true,\"value\":\"\"},\"Reviewed\":{\"showTitle\":false,\"showValue\":true,\"value\":\"\"},\"Part Number\":{\"showTitle\":false,\"showValue\":true,\"value\":\"\"},\"Version\":{\"showTitle\":false,\"showValue\":false,\"value\":\"V1.0\"},\"Page Size\":{\"showTitle\":false,\"showValue\":false,\"value\":\"A4\"},\"@Project Name\":{\"showTitle\":false,\"showValue\":false,\"value\":\"lev-orb-base\"},\"@Update Date\":{\"showTitle\":false,\"showValue\":false,\"value\":\"2026-12-15\"},\"@Create Date\":{\"showTitle\":false,\"showValue\":false,\"value\":\"2026-12-15\"},\"Device\":{\"showTitle\":null,\"showValue\":null,\"value\":\"Drawing-Symbol_A4\"},\"@Board Name\":{\"showTitle\":null,\"showValue\":null,\"value\":\"\"},\"@Page Name\":{\"showTitle\":null,\"showValue\":null,\"value\":\"01-电源与接口\"},\"@Create Time\":{\"showTitle\":null,\"showValue\":null,\"value\":\"15:37:04\"},\"@Page Count\":{\"showTitle\":null,\"showValue\":null,\"value\":4},\"@Page No\":{\"showTitle\":null,\"showValue\":null,\"value\":1},\"@Schemati"
+}

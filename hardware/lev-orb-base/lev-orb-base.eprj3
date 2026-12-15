@@ -1,0 +1,123 @@
+{
+  "name": "lev-orb-base",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-15 13:58:02",
+  "updated_at": "2026-12-15 13:58:02",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "lev-orb 底座控制板：磁悬浮 + 自转 + POV 体积球底座（电源/驱动/主控/灯环/同步）",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "cc7ec3346c11f8c3",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "56d51444ffcaf9d3": {
+        "uuid": "56d51444ffcaf9d3",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "d70196fcc8972824": {
+        "uuid": "d70196fcc8972824",
+        "name": "底座原理图",
+        "board": "",
+        "source": "",
+        "version": "1797320429867",
+        "updateTime": 1797320429867
+      }
+    },
+    "sheets": {
+      "98625264239360b6": {
+        "uuid": "98625264239360b6",
+        "title": "01-电源与接口",
+        "schematic_uuid": "d70196fcc8972824",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797320423151",
+        "updateTime": 1797320423151
+      },
+      "f5dc3427581f7c3e": {
+        "uuid": "f5dc3427581f7c3e",
+        "title": "02-主控MCU",
+        "schematic_uuid": "d70196fcc8972824",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797320425593",
+        "updateTime": 1797320425593
+      },
+      "79be639901aac014": {
+        "uuid": "79be639901aac014",
+        "title": "03-线圈驱动",
+        "schematic_uuid": "d70196fcc8972824",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797320427968",
+        "updateTime": 1797320427968
+      },
+      "f91692ca796e1b32": {
+        "uuid": "f91692ca796e1b32",
+        "title": "04-霍尔传感",
+        "schematic_uuid": "d70196fcc8972824",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797320429867",
+        "updateTime": 1797320429867
+      }
+    },
+    "pcbs": {
+      "23647d4da74b588c": {
+        "uuid": "23647d4da74b588c",
+        "title": "PCB1",
+        "board": "56d51444ffcaf9d3",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797314316336",
+        "updateTime": 1797314316336
+      }
+    },
+    "panels": {
+      "c1bce39bb10add4e": {
+        "uuid": "c1bce39bb10add4e",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "cc7ec3346c11f8c3",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

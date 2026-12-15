@@ -1,0 +1,114 @@
+# lev-orb 底座控制板 · AI 驱动的硬件开发工作流
+
+`#嘉立创EDA AI生态热身赛`
+
+> 用 AI Agent 驱动 **嘉立创EDA专业版 CLI**，把一份**规格 JSON**（器件清单 + 逐脚网络表）从零落成可编辑的原生 `.eprj3` 工程（4 页原理图），再用导出的**网表**与**电气规则检查（ERC）**反过来证明它是对的。
+>
+> 这是 **lev-orb「浮光球」**——磁悬浮 + 自转 + POV 体积成像球——B 方案里的**底座控制板**（电源 / 双轴线圈驱动 / 主控 / 灯环接口 / 红外同步）。效果图见 `assets/`。
+
+**当前状态（2026-12-15）**：原理图阶段已完成并可一键复现（64 器件 · 235 脚 · 46 网络 · 4 页 · ERC 0 违规 · 4/4 测试通过）；**PCB 布局布线、制造文件、转子板、打样实测尚未开始**。逐项状态见 [`docs/02-验收表.md`](docs/02-验收表.md)。
+
+## 这个仓库有什么
+
+```
+lev-orb/
+├─ README.md
+├─ docs/
+│  ├─ 00-比赛要点与报名清单.md     赛事规则、提交要求、时间线、需本人操作的步骤
+│  ├─ 01-硬件方案与引脚分配.md     电源链路 / 线圈驱动核算 / MCU 引脚表 / 已知限制
+│  ├─ 02-验收表.md                目标 × 验收命令 × 预期 × 实测
+│  ├─ 03-模型运行记录.md          模型厂商 / 版本 / 命令 / 实测输出
+│  ├─ 04-开发记录.md              按时间顺序的真实开发日志
+│  ├─ 05-演示视频脚本.md          分镜与录制要点
+│  └─ records/2026-12-15_test_run.txt
+├─ hardware/
+│  ├─ spec/lev-orb-base.json      ★ 唯一设计输入：64 器件 + 逐脚网络表 + NC 表
+│  ├─ lev-orb-base/               ★ 嘉立创EDA原生工程（.eprj3 文件夹工程，4 页原理图）
+│  └─ build/                      流水线产物：网表、ERC 报告、构建报告、预览 PNG、状态文件
+├─ workflow/
+│  ├─ levorb.py                   驱动脚本（setup / build / netlist / erc / preview / doctor）
+│  └─ js/*.js                     通过 `lceda-pro invoke` 执行的编辑器脚本
+└─ tests/
+   ├─ test_01_toolchain.py        工具链门禁
+   ├─ test_02_project_files.py    工程文件与器件数
+   ├─ test_03_netlist_contract.py 235 脚网表契约
+   ├─ test_04_erc_clean.py        ERC 清零（集成测试）
+   └─ run_all.py                  一键全跑
+```
+
+## 环境要求
+
+| 项 | 要求 | 本次实测 |
+|---|---|---|
+| 嘉立创EDA专业版（桌面客户端） | ≥ 4.1.70，且 `lceda-pro` 在 PATH 上 | 4.1.126，`HALF_OFFLINE` 模式 |
+| Python | 3.10+（仅用标准库） | 3.13 |
+| 操作系统 | Windows（本次）；其他系统按客户端支持情况未测 | win32 |
+| 网络 | 首次查库/放置器件需要本地器件库缓存（客户端自带） | 本机可用 |
+
+安装步骤：
+1. 安装并登录 **嘉立创EDA专业版**（官网 lceda.cn 下载；已装可跳过）。
+2. 确认 CLI 可用：终端执行 `lceda-pro --help`，能看到版本头与命令列表。
+3. 获取本仓库并进入目录：
+   ```bash
+   git clone https://github.com/cdh66666/lev-orb && cd lev-orb
+   ```
+4. 无需 pip 安装任何依赖（纯标准库）。
+
+## 运行命令与预期结果
+
+在仓库根目录（`lev-orb/`）依次执行：
+
+| 命令 | 作用 | 预期输出（本次实测） |
+|---|---|---|
+| `python workflow/levorb.py setup` | 重置原理图并按 spec 建 4 个命名图页 | 返回 `schName=底座原理图`，4 页：01-电源与接口 / 02-主控MCU / 03-线圈驱动 / 04-霍尔传感 |
+| `python workflow/levorb.py build` | **主流程**：查库 → 放置 64 件 → 每脚引线写网络名 → 21 个 NC 标记 → 导出网表 | `components=64, wires=214, nc=21, netlist_len=195800, netlist_consistent=true`（约 1–2 分钟） |
+| `python workflow/levorb.py erc` | 跑原理图 ERC（strict，error 与 warn 都算） | `count=0`，写入 `hardware/build/erc_report.json` |
+| `python workflow/levorb.py preview` | 导出 4 页 PNG 到 `hardware/build/preview/` | `page1.png … page4.png` 生成 |
+| `python tests/run_all.py` | 跑全部 4 个测试 | `4/4 passed` |
+
+> `build` 会先调用 `setup` 重置当前工程的原理图；`build`/`erc`/`preview` 若发现没有存活的 CLI 会话，会用
+> `lceda-pro open --path … --headless true` 自行打开工程（无界面）。也可以在专业版里手动打开工程后运行。
+
+### 4 个测试案例（≥3 个的要求）
+
+| 测试 | 验证什么 | 命令 | 预期结果 |
+|---|---|---|---|
+| `test_01_toolchain.py` | 客户端存在且版本 ≥4.1.70；`mode query` 合法 | `python tests/test_01_toolchain.py` | 打印客户端版本与运行模式，`PASS test_01_toolchain` |
+| `test_02_project_files.py` | `.eprj3` 文件夹工程存在、4 页非空 `.esch2`、网表 64 个唯一位号且与 spec 一致 | `python tests/test_02_project_files.py` | `components: 64 \| unique designators OK`，`PASS` |
+| `test_03_netlist_contract.py` | 235 个引脚逐脚等于 spec 网络（大小写不敏感）；21 个 NC 脚确实悬空；关键链路抽样（PWM/DIR、IPROPI、CPH/CPL、霍尔 RC、灯环、USB、CC、电源轨成员数） | `python tests/test_03_netlist_contract.py` | `pins checked: 235`、`nets: 46 \| spot checks OK`，`PASS` |
+| `test_04_erc_clean.py` | 通过工作流跑 ERC 并核对 `erc_report.json` 的 `count==0`（需本机客户端，属集成测试） | `python tests/test_04_erc_clean.py` | `ERC violations: 0 \| consistent: True`，`PASS` |
+
+## 工作流是怎么工作的
+
+1. **输入**：`hardware/spec/lev-orb-base.json`——`parts`（位号、库内器件精确名、所属页）、`nets`（`位号 → {引脚号: 网络名}`）、`nc`（无连接引脚）。
+2. **`setup`**：删除旧原理图 → 新建并命名「底座原理图」→ 建 4 个图页并命名（`dmt_Schematic.*`）。
+3. **`build`**：
+   - 用 `lib_Device.search(精确名)` 定位器件，`sch_SourcePrimitiveComponent.add` 逐件放置（坐标按 `device_sizes.json` 的实测符号尺寸行排布，锚点吸附 10 单位栅格）；
+   - `sch_SourcePin.getGeometry` 读每颗引脚的实际坐标与外形包围盒；对照 spec 做**完整性校验**（不许有“既没网络又没标 NC”的脚）；
+   - 每个有网络的脚向外引 30 单位短线，**网络名直接写在导线上**（`sch_SourcePrimitiveWire.add({line, net})`）；NC 脚调用 `sch_SourcePin.setNoConnect`；
+   - 打开全部图页确保读模型一致后，`sch_Netlist.getNetlist('JLCEDA')` 导出网表 → `hardware/build/netlist_jlceda.json`。
+4. **`erc`**：`sch_Drc.check(true, false, true)`，列出全部违规并落盘。开发中第一轮出现 299 条 `NETOBJECTONGRID` 警告，锚点吸附栅格后清零。
+5. **`preview`**：`sch_ManufactureData.getPngFile` 导出 4 页 PNG（解 zip 存盘）。
+
+## 设计要点（详见 docs/01）
+
+- **电源**：DC-005 12V → D1 B340A 防反接 → `+12V`；LM2596S-5.0 → `+5V`（灯环/TSOP）；AMS1117-3.3 → `+3V3`；USB-C VBUS 经 D3 并入 `+5V`。
+- **双轴线圈驱动**：2× DRV8876PWPR，PMODE=GND（PH/EN 模式：EN/IN1=PWM、PH/IN2=DIR），IMODE=GND（固定关断时间恒流斩波），VREF=3V3，RIPROPI=300Ω → **I_TRIP=2.42A**，采样 1.365 V/A 进 ADC。
+- **主控**：ESP32-S3-WROOM-1-N16R8；所有 ADC 信号在 ADC1（IO1/IO2 电流，IO3/IO8/IO9 三轴霍尔），避开 ADC2 与 Wi-Fi 冲突；IO35–37（八线 PSRAM）等 15 个脚打 NC。
+- **同步与交互**：TSOP38238 → IO14（PPS_SYNC）；IO21 经 330Ω 驱动灯环座；RESET/BOOT/USER 三键（TS-1187A 按内部 1-2/3-4 常通组接法）。
+
+## 限制（如实说明）
+
+- **只做了原理图**：PCB 布局布线、覆铜、PCB DRC、Gerber/BOM/坐标文件、转子 POV 板、打样与悬浮实测均未开始。
+- 无头 CLI 下 `sch_ManufactureData.getBomFile` 抛内部错误（`reading 'uuid'`），本仓库暂未产出 BOM 文件；网表里带 LCSC 料号可用于汇总。
+- `+5V` 输出电容 C4 为 220uF/10V（建议后续换 16V/25V）；USB VBUS 经二极管直接并入 5V（量产建议换理想二极管）。
+- 原理图为“网络标签式”画法（每脚短线+网络名），分区美观度一般，但网表与连通性可精确核对。
+
+## 文档索引
+
+- 赛事要点与报名清单：[`docs/00-比赛要点与报名清单.md`](docs/00-比赛要点与报名清单.md)
+- 硬件方案与引脚分配：[`docs/01-硬件方案与引脚分配.md`](docs/01-硬件方案与引脚分配.md)
+- **目标验收表**：[`docs/02-验收表.md`](docs/02-验收表.md)
+- 模型运行记录：[`docs/03-模型运行记录.md`](docs/03-模型运行记录.md)
+- 开发记录：[`docs/04-开发记录.md`](docs/04-开发记录.md)
+- 演示视频脚本：[`docs/05-演示视频脚本.md`](docs/05-演示视频脚本.md)

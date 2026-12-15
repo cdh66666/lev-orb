@@ -1,0 +1,6 @@
+PASS test_01_toolchain.py  PASS test_01_toolchain
+PASS test_02_project_files.py  PASS test_02_project_files
+PASS test_03_netlist_contract.py  PASS test_03_netlist_contract
+PASS test_04_erc_clean.py  PASS test_04_erc_clean
+
+4/4 passed

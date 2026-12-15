@@ -1,0 +1,6 @@
+# local scratch
+hardware/build/.args.json
+*.pyc
+__pycache__/
+*.jpg
+!assets/*.jpg

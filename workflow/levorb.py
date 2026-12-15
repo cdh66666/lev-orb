@@ -148,113 +148,117 @@ def _validate_static(spec):
         raise WorkflowError(f"nets reference unknown designators: {sorted(unknown)}")
 
 
-def _stub_line(pin):
-    bb = pin["bb"]
-    cx = (bb["minX"] + bb["maxX"]) / 2.0
-    cy = (bb["minY"] + bb["maxY"]) / 2.0
-    dx = pin["x"] - cx
-    dy = pin["y"] - cy
-    if abs(dx) >= abs(dy):
-        ex = pin["x"] + (STUB if dx > 0 else -STUB)
-        ey = pin["y"]
-    else:
-        ex = pin["x"]
-        ey = pin["y"] + (STUB if dy > 0 else -STUB)
-    return [[pin["x"], pin["y"]], [ex, ey]]
+def _nc_ops(spec):
+    return None
 
 
 def cmd_build():
+    """Build the whole schematic from the hand-authored layout (workflow/layout.py)."""
+    import layout as L
     spec = load_spec()
     _validate_static(spec)
-    sizes = load_sizes()
-    BUILD.mkdir(parents=True, exist_ok=True)
 
     state = cmd_setup()
     sch_uuid = state["schUuid"]
     pages = state["pages"]
-    if len(pages) < len(spec["project"]["pages"]):
-        raise WorkflowError("not enough pages in schematic")
+    if len(pages) != len(spec["project"]["pages"]):
+        raise WorkflowError("page count mismatch between schematic and spec")
 
-    page_of_part = {p["d"]: p["page"] for p in spec["parts"]}
-    registry, pins = {}, {}
+    registry, pins, pin_ids, wire_report = {}, {}, {}, {}
+    for idx, page in enumerate(pages):
+        lay = L.Layout(page["name"])
+        place_fn, wire_fn = L.PAGES[idx]
+        place_fn(lay)
 
-    for page_idx, page in enumerate(pages):
-        parts = [p for p in spec["parts"] if page_of_part[p["d"]] == page_idx]
-        x, y, row_h = START_X, TOP_Y, 0
-        for part in parts:
-            dev = part["dev"]
-            if dev not in sizes:
-                raise WorkflowError(f"no measured size for device {dev}; add it to device_sizes.json")
-            rel = sizes[dev]["rel"]
-            w = (rel[2] - rel[0]) + 2 * (STUB + PAD_X)
-            h = (rel[3] - rel[1]) + 2 * (STUB + PAD_Y)
-            if x + w > PAGE_W and x > START_X:
-                x, y, row_h = START_X, y - row_h, 0
-            cx = x + (STUB + PAD_X) - rel[0]
-            cy = y - rel[3] - (STUB + PAD_Y)
-            # snap the component anchor to the 0.1in schematic grid (removes NETOBJECTONGRID warnings)
-            cx = round(cx / 10.0) * 10
-            cy = round(cy / 10.0) * 10
+        want = [p["d"] for p in spec["parts"] if p["page"] == idx]
+        got = [p[0] for p in lay.places]
+        if sorted(want) != sorted(got):
+            raise WorkflowError(f"page {page['name']}: layout places {sorted(got)} but spec wants {sorted(want)}")
+
+        for d, x, y, rot in lay.places:
+            dev = next(p["dev"] for p in spec["parts"] if p["d"] == d)
             r = invoke("place_one.js", {"schUuid": sch_uuid, "pageUuid": page["uuid"],
-                                        "designator": part["d"], "device": dev,
-                                        "x": round(cx, 2), "y": round(cy, 2)})
+                                        "designator": d, "device": dev, "x": x, "y": y, "rotation": rot})
             pg = invoke("pins_one.js", {"schUuid": sch_uuid, "pageUuid": page["uuid"],
                                         "primitiveId": r["id"]})
             if not isinstance(pg, list):
-                raise WorkflowError(f"pin geometry failed for {part['d']}: {pg}")
-            registry[part["d"]] = {"page": page_idx, "pageUuid": page["uuid"],
-                                   "primitiveId": r["id"], "device": dev,
-                                   "sid": r.get("sid"), "x": round(cx, 2), "y": round(cy, 2)}
-            pins[part["d"]] = pg
-            x += w
-            row_h = max(row_h, h)
+                raise WorkflowError(f"pin geometry failed for {d}: {pg}")
+            registry[d] = {"page": idx, "pageUuid": page["uuid"], "primitiveId": r["id"],
+                           "device": dev, "sid": r.get("sid"), "x": x, "y": y, "rot": rot}
+            pins[d] = {p["num"]: [p["x"], p["y"]] for p in pg}
+            lay.pin_ids[d] = {p["num"]: p["id"] for p in pg}
 
-    # spec completeness against real symbol pins
-    problems = []
-    for part in spec["parts"]:
-        d = part["d"]
-        nums = {p["num"] for p in pins[d]}
-        netmap = spec["nets"].get(d, {})
-        ncl = set(spec.get("nc", {}).get(d, []))
-        bad = set(netmap) - nums
-        if bad:
-            problems.append(f"{d}: nets for unknown pins {sorted(bad)}")
-        missing = nums - set(netmap) - ncl
-        if missing:
-            problems.append(f"{d}: pins without net and not marked NC: {sorted(missing)}")
-    if problems:
-        raise WorkflowError("spec/pin mismatch:\n  " + "\n  ".join(problems))
-
-    REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=1), encoding="utf-8")
-    PINS.write_text(json.dumps(pins, ensure_ascii=False, indent=1), encoding="utf-8")
-
-    wire_report = {}
-    for page_idx, page in enumerate(pages):
-        wires, ncs = [], []
-        for part in spec["parts"]:
-            if part["page"] != page_idx:
-                continue
-            d = part["d"]
+        # spec completeness against real symbol pins
+        problems = []
+        for d in want:
+            nums = set(pins[d])
             netmap = spec["nets"].get(d, {})
             ncl = set(spec.get("nc", {}).get(d, []))
-            for pin in pins[d]:
-                pn = pin["num"]
-                if pn in netmap:
-                    wires.append({"net": netmap[pn], "line": _stub_line(pin)})
-                elif pn in ncl:
-                    ncs.append({"primitiveId": registry[d]["primitiveId"], "pinId": pin["id"]})
-        res = invoke("wire_page.js", {"schUuid": sch_uuid, "pageUuid": page["uuid"],
-                                      "wires": wires, "ncs": ncs})
+            bad = set(netmap) - nums
+            if bad:
+                problems.append(f"{d}: nets for unknown pins {sorted(bad)}")
+            missing = nums - set(netmap) - ncl
+            if missing:
+                problems.append(f"{d}: pins without net and not marked NC: {sorted(missing)}")
+        if problems:
+            raise WorkflowError("spec/pin mismatch://n  " + "\n  ".join(problems))
+
+        # expose only the pins of parts placed on this page (anchor-relative, schematic coords)
+        lay.pins = {d: {n: tuple(v) for n, v in pins[d].items()} for d in lay.pin_ids}
+        wire_fn(lay)
+
+        ops = []
+        # human-style symbols: hide the long supplier/device name text so only the designator stays
+        for d in lay.pin_ids:
+            ops.append({"k": "attr", "id": registry[d]["primitiveId"], "key": "Name",
+                        "valueVisible": False, "keyVisible": False})
+        for op in lay.ops:
+            if op["k"] == "nc":
+                d, num = op["d"], op["num"]
+                if d not in lay.pin_ids or num not in lay.pin_ids[d]:
+                    raise WorkflowError(f"NC for unknown pin {d}.{num}")
+                ops.append({"k": "nc", "id": registry[d]["primitiveId"], "pin": lay.pin_ids[d][num]})
+            else:
+                ops.append(op)
+        res = invoke("draw_page.js", {"schUuid": sch_uuid, "pageUuid": page["uuid"], "ops": ops}, timeout=300000)
         wire_report[page["name"]] = res
-        if res.get("wireErrors") or res.get("ncErrors"):
-            raise WorkflowError(f"wire errors on {page['name']}: {res}")
+        if res.get("errors"):
+            raise WorkflowError(f"draw errors on {page['name']}: {json.dumps(res['errors'][:8], ensure_ascii=False)}")
+
+    REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=1), encoding="utf-8")
+    PINS.write_text(json.dumps({d: [{"num": n, "x": xy[0], "y": xy[1], "id": lay.pin_ids.get(d, {}).get(n)}
+                                    for n, xy in m.items()] for d, m in pins.items()},
+                               ensure_ascii=False, indent=1), encoding="utf-8")
 
     net = export_netlist()
-    report = {"components": len(registry), "wires": sum(v["wired"] for v in wire_report.values()),
-              "nc": sum(v["ncSet"] for v in wire_report.values()),
-              "pages": wire_report, "netlist_len": net["len"], "netlist_consistent": net["consistent"]}
+    time.sleep(2.0)
+    net = export_netlist()
+    mism = compare_netlist(spec, net["text"])
+    if mism:
+        raise WorkflowError(f"netlist mismatch ({len(mism)}): {mism[:12]}")
+    report = {"components": len(registry), "pages": wire_report,
+              "netlist_len": net["len"], "netlist_consistent": net["consistent"], "mismatches": 0}
     (BUILD / "build_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return report
+
+
+def compare_netlist(spec, text):
+    """Per-pin net check of the exported netlist against the spec."""
+    net = json.loads(text)
+    comps = {}
+    for c in net["components"].values():
+        d = c["props"]["Designator"]
+        comps[d] = {pi["number"]: (pi.get("net") or "").upper() for pi in c["pinInfoMap"].values()}
+    bad = []
+    for part in spec["parts"]:
+        d = part["d"]
+        got = comps.get(d, {})
+        want = {k: v.upper() for k, v in spec["nets"].get(d, {}).items()}
+        for num, g in got.items():
+            exp = want.get(num, "")
+            if g != exp:
+                bad.append((d, num, exp, g))
+    return bad
 
 
 def export_netlist():

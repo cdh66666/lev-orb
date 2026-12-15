@@ -20,7 +20,7 @@ lev-orb/
 │  ├─ 03-模型运行记录.md          模型厂商 / 版本 / 命令 / 实测输出
 │  ├─ 04-开发记录.md              按时间顺序的真实开发日志
 │  ├─ 05-演示视频脚本.md          分镜与录制要点
-│  └─ records/2026-12-15_test_run.txt
+│  └─ records/2026-12-15_test_run.txt、2026-12-15_schematic_redraw_test_run.txt
 ├─ hardware/
 │  ├─ spec/lev-orb-base.json      ★ 唯一设计输入：64 器件 + 逐脚网络表 + NC 表
 │  ├─ lev-orb-base/               ★ 嘉立创EDA原生工程（.eprj3 文件夹工程，4 页原理图）
@@ -61,7 +61,7 @@ lev-orb/
 | 命令 | 作用 | 预期输出（本次实测） |
 |---|---|---|
 | `python workflow/levorb.py setup` | 重置原理图并按 spec 建 4 个命名图页 | 返回 `schName=底座原理图`，4 页：01-电源与接口 / 02-主控MCU / 03-线圈驱动 / 04-霍尔传感 |
-| `python workflow/levorb.py build` | **主流程**：查库 → 放置 64 件 → 每脚引线写网络名 → 21 个 NC 标记 → 导出网表 | `components=64, wires=214, nc=21, netlist_len=195800, netlist_consistent=true`（约 1–2 分钟） |
+| `python workflow/levorb.py build` | **主流程**：查库 → 按 `layout.py` 分块放置 64 件 → 块内直连走线 / 电源符号 / 跨块网络标签 → 21 个 NC 标记 → 导出网表 | `components=64, wires=150, gnd=59, pwr=23, labels=69, nc=21, attrs=64, netlist_len=195800, netlist_consistent=true, mismatches=0`（约 3–4 分钟） |
 | `python workflow/levorb.py erc` | 跑原理图 ERC（strict，error 与 warn 都算） | `count=0`，写入 `hardware/build/erc_report.json` |
 | `python workflow/levorb.py preview` | 导出 4 页 PNG 到 `hardware/build/preview/` | `page1.png … page4.png` 生成 |
 | `python tests/run_all.py` | 跑全部 4 个测试 | `4/4 passed` |
@@ -83,11 +83,12 @@ lev-orb/
 1. **输入**：`hardware/spec/lev-orb-base.json`——`parts`（位号、库内器件精确名、所属页）、`nets`（`位号 → {引脚号: 网络名}`）、`nc`（无连接引脚）。
 2. **`setup`**：删除旧原理图 → 新建并命名「底座原理图」→ 建 4 个图页并命名（`dmt_Schematic.*`）。
 3. **`build`**：
-   - 用 `lib_Device.search(精确名)` 定位器件，`sch_SourcePrimitiveComponent.add` 逐件放置（坐标按 `device_sizes.json` 的实测符号尺寸行排布，锚点吸附 10 单位栅格）；
+   - 用 `lib_Device.search(精确名)` 定位器件，`sch_SourcePrimitiveComponent.add` 逐件放置（坐标来自 `workflow/layout.py` 的 4 页手绘布局：功能块加细线框 + 标题，坐标统一吸附 5 单位栅格）；
    - `sch_SourcePin.getGeometry` 读每颗引脚的实际坐标与外形包围盒；对照 spec 做**完整性校验**（不许有“既没网络又没标 NC”的脚）；
-   - 每个有网络的脚向外引 30 单位短线，**网络名直接写在导线上**（`sch_SourcePrimitiveWire.add({line, net})`）；NC 脚调用 `sch_SourcePin.setNoConnect`；
-   - 打开全部图页确保读模型一致后，`sch_Netlist.getNetlist('JLCEDA')` 导出网表 → `hardware/build/netlist_jlceda.json`。
-4. **`erc`**：`sch_Drc.check(true, false, true)`，列出全部违规并落盘。开发中第一轮出现 299 条 `NETOBJECTONGRID` 警告，锚点吸附栅格后清零。
+   - 按人类工程师风格连线：块内同一网络的多个引脚串成**一条折线**（`sch_SourcePrimitiveWire.add({line})` 不写 net 名，画布上不出现压线的蓝色网名）；电源用 `addNetFlag`（GND / +12V / +5V / +3V3）；仅跨块 / 跨页信号用 `addNetLabel` 贴标签；NC 脚调用 `sch_SourcePin.setNoConnect`；
+   - 每个器件隐藏长 `Name` 属性（`updateAttribute`），只保留位号；块说明文字 / 设计说明用 `sch_SourcePrimitiveText.add`；
+   - 打开全部图页确保读模型一致后，`sch_Netlist.getNetlist('JLCEDA')` 导出网表 → `hardware/build/netlist_jlceda.json`；两次导出逐脚对照 spec，任何不一致即构建失败。
+4. **`erc`**：`sch_Drc.check(true, false, true)`，列出全部违规并落盘。EDA 的 `NETOBJECTONGRID` 规则按 **5 单位栅格**检查所有网络对象（导线顶点、电源符号、器件锚点）；首轮 299 条、改画直连折线后又出现 200 条，均由坐标吸附 5 单位栅格后清零。
 5. **`preview`**：`sch_ManufactureData.getPngFile` 导出 4 页 PNG（解 zip 存盘）。
 
 ## 设计要点（详见 docs/01）
@@ -102,7 +103,7 @@ lev-orb/
 - **只做了原理图**：PCB 布局布线、覆铜、PCB DRC、Gerber/BOM/坐标文件、转子 POV 板、打样与悬浮实测均未开始。
 - 无头 CLI 下 `sch_ManufactureData.getBomFile` 抛内部错误（`reading 'uuid'`），本仓库暂未产出 BOM 文件；网表里带 LCSC 料号可用于汇总。
 - `+5V` 输出电容 C4 为 220uF/10V（建议后续换 16V/25V）；USB VBUS 经二极管直接并入 5V（量产建议换理想二极管）。
-- 原理图为“网络标签式”画法（每脚短线+网络名），分区美观度一般，但网表与连通性可精确核对。
+- 原理图为人类工程师风格（分块框+标题、块内实线直连、电源符号、仅跨块/跨页用网络标签），4 页 PNG 见 `hardware/build/preview/`；网表逐脚与连通性可精确核对。
 
 ## 文档索引
 

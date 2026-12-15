@@ -1,578 +1,642 @@
 {
  "J1": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "043b1b7b0b436226",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "d810536fc749a166",
   "device": "DC-005-5.5*2.1",
   "sid": "C9900017044",
-  "x": 120,
-  "y": 730
+  "x": 100,
+  "y": 700,
+  "rot": 0
  },
  "D1": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "fda21ec709eefc24",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "060e863b73e94ae2",
   "device": "B340A",
   "sid": "C64982",
-  "x": 260,
-  "y": 730
+  "x": 215,
+  "y": 710,
+  "rot": 180
  },
  "C1": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "cc14bac773c1f565",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "3082822e62d1cdbf",
   "device": "470uF 25V",
   "sid": "C22383480",
-  "x": 390,
-  "y": 730
+  "x": 285,
+  "y": 690,
+  "rot": 270
  },
  "C2": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "e6c9af52759b7aba",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "f794b0b475fa7847",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 530,
-  "y": 730
+  "x": 330,
+  "y": 690,
+  "rot": 270
  },
  "C3": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "a2913ed00f20b7ee",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "24c027400ea494d0",
   "device": "CL21A106KAYNNNE",
   "sid": "C2980800",
-  "x": 650,
-  "y": 720
+  "x": 375,
+  "y": 690,
+  "rot": 180
  },
  "U7": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "cec26809e347f3b6",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "f8e23c60b770275d",
   "device": "LM2596S-5.0",
   "sid": "C2980820",
-  "x": 800,
-  "y": 710
+  "x": 770,
+  "y": 680,
+  "rot": 0
  },
  "D2": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "2b0d00dedd8a3bff",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "4556ab462b3b4615",
   "device": "B340A",
   "sid": "C64982",
-  "x": 950,
-  "y": 730
+  "x": 665,
+  "y": 670,
+  "rot": 270
  },
  "L1": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "2257d68750e2d98d",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "e1ff7c6397035a56",
   "device": "XR8026TS101MH1L",
   "sid": "C22358394",
-  "x": 120,
-  "y": 590
+  "x": 620,
+  "y": 690,
+  "rot": 180
  },
  "C4": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "318e8191def5e033",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "cd0348668b091466",
   "device": "220uF10V5x11GF",
   "sid": "C49304869",
-  "x": 250,
-  "y": 580
+  "x": 560,
+  "y": 670,
+  "rot": 270
  },
  "C5": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "00c2c1623a4c48f2",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "21c7303c86138dd1",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 380,
-  "y": 580
+  "x": 520,
+  "y": 670,
+  "rot": 270
  },
  "C8": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "621a0523df127fda",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "4e98e0104b451e49",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 510,
-  "y": 580
+  "x": 480,
+  "y": 670,
+  "rot": 270
  },
  "U8": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "98aacea399246bc7",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "4b37d0dcc0d9c22c",
   "device": "AMS1117-3.3",
   "sid": "C2891839",
-  "x": 680,
-  "y": 570
+  "x": 960,
+  "y": 690,
+  "rot": 0
  },
  "C6": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "336b18ec84a40c71",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "7817e619e856564f",
   "device": "CL21A106KAYNNNE",
   "sid": "C2980800",
-  "x": 830,
-  "y": 570
+  "x": 1045,
+  "y": 670,
+  "rot": 180
  },
  "C7": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "ba4a86a3c2ec6375",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "dd4d14df7ed8035f",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 960,
-  "y": 580
+  "x": 1085,
+  "y": 670,
+  "rot": 270
  },
  "J4": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "224858988569cabe",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "b0af7dfda7f79db8",
   "device": "TYPE-C-31-M-12",
   "sid": "C165948",
-  "x": 130,
-  "y": 400
- },
- "D3": {
-  "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "b9da91b29345a68f",
-  "device": "B340A",
-  "sid": "C64982",
-  "x": 280,
-  "y": 450
- },
- "R5": {
-  "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "7b53eaa9e7a020fa",
-  "device": "0603WAF5101T5E",
-  "sid": "C23186",
-  "x": 410,
-  "y": 460
- },
- "R6": {
-  "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "483419a2a1f0262a",
-  "device": "0603WAF5101T5E",
-  "sid": "C23186",
-  "x": 540,
-  "y": 460
+  "x": 360,
+  "y": 460,
+  "rot": 180
  },
  "C28": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "f17f6827b69202f3",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "57b583113cbda2c7",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 670,
-  "y": 450
+  "x": 540,
+  "y": 395,
+  "rot": 270
+ },
+ "D3": {
+  "page": 0,
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "73f90999616034e1",
+  "device": "B340A",
+  "sid": "C64982",
+  "x": 620,
+  "y": 415,
+  "rot": 180
+ },
+ "R5": {
+  "page": 0,
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "06c89c311dc98d09",
+  "device": "0603WAF5101T5E",
+  "sid": "C23186",
+  "x": 520,
+  "y": 435,
+  "rot": 0
+ },
+ "R6": {
+  "page": 0,
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "fad568a3a9cdb04d",
+  "device": "0603WAF5101T5E",
+  "sid": "C23186",
+  "x": 520,
+  "y": 495,
+  "rot": 0
  },
  "J6": {
   "page": 0,
-  "pageUuid": "98625264239360b6",
-  "primitiveId": "6fdef29060f473ca",
+  "pageUuid": "78036963e0722fad",
+  "primitiveId": "b91047844000fcce",
   "device": "XH2.54-4P",
   "sid": "C9900004347",
-  "x": 800,
-  "y": 420
+  "x": 900,
+  "y": 440,
+  "rot": 0
  },
  "U1": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "ffa3907b2476b9b7",
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "e01fc0e03142bff0",
   "device": "ESP32-S3-WROOM-1-N16R8",
   "sid": "C2913202",
-  "x": 180,
-  "y": 610
- },
- "C25": {
-  "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "d3fcc9a490db4ca0",
-  "device": "CL21A226KOQNNNE",
-  "sid": "C296720",
-  "x": 370,
-  "y": 720
- },
- "C26": {
-  "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "2908802af2b4d07a",
-  "device": "CL10B104KB8NNNC",
-  "sid": "C1591",
-  "x": 490,
-  "y": 730
- },
- "C27": {
-  "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "4dbbc4ce69a52257",
-  "device": "CL10A105KB8NNNC",
-  "sid": "C15849",
-  "x": 620,
-  "y": 730
+  "x": 480,
+  "y": 560,
+  "rot": 0
  },
  "R1": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "720eb71151bab359",
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "92d2705ec4335a6a",
   "device": "0603WAF1002T5E",
   "sid": "C25804",
-  "x": 750,
-  "y": 730
+  "x": 270,
+  "y": 620,
+  "rot": 270
  },
- "R2": {
+ "C27": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "e03cdc2f3fe44503",
-  "device": "0603WAF1002T5E",
-  "sid": "C25804",
-  "x": 880,
-  "y": 730
- },
- "R3": {
-  "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "b8187167d4825ef2",
-  "device": "0603WAF1002T5E",
-  "sid": "C25804",
-  "x": 1020,
-  "y": 730
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "eaf3ed5f7e0de58b",
+  "device": "CL10A105KB8NNNC",
+  "sid": "C15849",
+  "x": 300,
+  "y": 550,
+  "rot": 270
  },
  "SW1": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "9b9ff6f3f5685a85",
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "ebeba4a13eb71028",
   "device": "TS-1187A-B-E-B",
   "sid": "C2885180",
-  "x": 120,
-  "y": 350
+  "x": 200,
+  "y": 540,
+  "rot": 0
+ },
+ "R2": {
+  "page": 1,
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "411e0e5eb52e0bc1",
+  "device": "0603WAF1002T5E",
+  "sid": "C25804",
+  "x": 660,
+  "y": 495,
+  "rot": 270
  },
  "SW2": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "c55652b281d547c6",
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "2ab465e2d7ee0a6b",
   "device": "TS-1187A-B-E-B",
   "sid": "C2885180",
-  "x": 250,
-  "y": 350
+  "x": 630,
+  "y": 435,
+  "rot": 0
+ },
+ "R3": {
+  "page": 1,
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "b557251f19b95b8d",
+  "device": "0603WAF1002T5E",
+  "sid": "C25804",
+  "x": 320,
+  "y": 410,
+  "rot": 270
  },
  "SW3": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "7e8a58ddad26a457",
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "11fd7a60bd9581e4",
   "device": "TS-1187A-B-E-B",
   "sid": "C2885180",
-  "x": 380,
-  "y": 350
+  "x": 300,
+  "y": 320,
+  "rot": 0
  },
  "R4": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "c8815f78ba36a645",
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "5e364f79d11f252d",
   "device": "0603WAF3300T5E",
   "sid": "C23138",
-  "x": 510,
-  "y": 370
+  "x": 770,
+  "y": 450,
+  "rot": 0
  },
  "J5": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "18912b76f115674a",
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "6c25aa5c8bed36d7",
   "device": "XH2.54-3P",
   "sid": "C9900004346",
-  "x": 640,
-  "y": 340
+  "x": 870,
+  "y": 450,
+  "rot": 0
  },
  "U9": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "a20fcc6aa4b57a8c",
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "d4bb427c61cf31be",
   "device": "TSOP38238",
   "sid": "C141632",
-  "x": 770,
-  "y": 350
+  "x": 890,
+  "y": 340,
+  "rot": 0
  },
  "C23": {
   "page": 1,
-  "pageUuid": "f5dc3427581f7c3e",
-  "primitiveId": "ad5b150f0b6ad7d6",
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "2ed06d17ad8551dc",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 910,
-  "y": 360
+  "x": 820,
+  "y": 300,
+  "rot": 270
+ },
+ "C25": {
+  "page": 1,
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "eeedcfed1185aaed",
+  "device": "CL21A226KOQNNNE",
+  "sid": "C296720",
+  "x": 660,
+  "y": 730,
+  "rot": 180
+ },
+ "C26": {
+  "page": 1,
+  "pageUuid": "2c90a2fd3cd486ed",
+  "primitiveId": "3520929bdaca498c",
+  "device": "CL10B104KB8NNNC",
+  "sid": "C1591",
+  "x": 710,
+  "y": 730,
+  "rot": 270
  },
  "U2": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "c8c42f6f462ee37b",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "2cf3ed06f559ec74",
   "device": "DRV8876PWPR",
   "sid": "C575551",
-  "x": 150,
-  "y": 670
+  "x": 360,
+  "y": 600,
+  "rot": 0
  },
  "C9": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "1087f0b2f08be422",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "117e242446031b18",
   "device": "CL10B223KB8NNNC",
   "sid": "C21122",
-  "x": 310,
-  "y": 730
+  "x": 465,
+  "y": 610,
+  "rot": 90
  },
  "C11": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "e6f4312a6ab93813",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "27e2a2ae2ad71c9d",
   "device": "CL10A105KB8NNNC",
   "sid": "C15849",
-  "x": 440,
-  "y": 730
+  "x": 450,
+  "y": 540,
+  "rot": 270
  },
  "C13": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "d3264894f729247a",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "ec41d23b8cdd9e80",
   "device": "CL21A106KAYNNNE",
   "sid": "C2980800",
-  "x": 560,
-  "y": 720
+  "x": 480,
+  "y": 500,
+  "rot": 180
  },
  "C15": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "3b7792e35da105c7",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "c45930370c42ae77",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 680,
-  "y": 730
+  "x": 515,
+  "y": 500,
+  "rot": 270
  },
  "R7": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "3a00701b8e57d5a7",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "a8c652b1aa7e6757",
   "device": "0603WAF3000T5E",
   "sid": "C23025",
-  "x": 810,
-  "y": 730
+  "x": 270,
+  "y": 530,
+  "rot": 270
  },
  "R9": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "85276fc4e293643e",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "5070826279c599e4",
   "device": "0603WAF1002T5E",
   "sid": "C25804",
-  "x": 940,
-  "y": 730
+  "x": 220,
+  "y": 530,
+  "rot": 270
  },
  "R14": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "fc1074338f2c0655",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "f8af74a04b226897",
   "device": "0603WAF1002T5E",
   "sid": "C25804",
-  "x": 120,
-  "y": 530
+  "x": 180,
+  "y": 530,
+  "rot": 270
  },
  "J2": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "0b13838ca1e740c1",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "31ecde976e9163fb",
   "device": "KF301-2P接线端子",
   "sid": "C9900016950",
-  "x": 250,
-  "y": 520
+  "x": 380,
+  "y": 460,
+  "rot": 180
  },
  "U3": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "ca653a9fb328f29f",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "e125ff76608ce6d7",
   "device": "DRV8876PWPR",
   "sid": "C575551",
-  "x": 400,
-  "y": 470
+  "x": 840,
+  "y": 600,
+  "rot": 0
  },
  "C10": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "d99f55622144bcfe",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "92f09f8262f45e63",
   "device": "CL10B223KB8NNNC",
   "sid": "C21122",
-  "x": 570,
-  "y": 530
+  "x": 945,
+  "y": 610,
+  "rot": 90
  },
  "C12": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "467903335f02da8d",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "b0aeb27f5bd9fca8",
   "device": "CL10A105KB8NNNC",
   "sid": "C15849",
-  "x": 690,
-  "y": 530
+  "x": 930,
+  "y": 540,
+  "rot": 270
  },
  "C14": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "a96b4a4b36677305",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "2775a3fba234e5f9",
   "device": "CL21A106KAYNNNE",
   "sid": "C2980800",
-  "x": 810,
-  "y": 520
+  "x": 960,
+  "y": 500,
+  "rot": 180
  },
  "C16": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "c25d946e52bcb800",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "2d8c06194c40bab0",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 940,
-  "y": 530
+  "x": 995,
+  "y": 500,
+  "rot": 270
  },
  "R8": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "ac23deeb63b0fab6",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "3bbaa1602ed51705",
   "device": "0603WAF3000T5E",
   "sid": "C23025",
-  "x": 120,
-  "y": 340
+  "x": 750,
+  "y": 530,
+  "rot": 270
  },
  "R10": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "917e48740d500c6f",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "97fafd3c5914e661",
   "device": "0603WAF1002T5E",
   "sid": "C25804",
-  "x": 250,
-  "y": 340
+  "x": 700,
+  "y": 530,
+  "rot": 270
  },
  "R15": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "428d86f1f968d22f",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "5faea75414765c6d",
   "device": "0603WAF1002T5E",
   "sid": "C25804",
-  "x": 380,
-  "y": 340
+  "x": 660,
+  "y": 530,
+  "rot": 270
  },
  "J3": {
   "page": 2,
-  "pageUuid": "79be639901aac014",
-  "primitiveId": "dc2b381f807506e0",
+  "pageUuid": "f0cc9562ca4a82ad",
+  "primitiveId": "e7488a39547791a7",
   "device": "KF301-2P接线端子",
   "sid": "C9900016950",
-  "x": 510,
-  "y": 320
+  "x": 860,
+  "y": 460,
+  "rot": 180
  },
  "U4": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "8970374932c54035",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "80aa014561ad0153",
   "device": "DRV5055Z3QDBZT",
   "sid": "C3715873",
-  "x": 120,
-  "y": 720
+  "x": 300,
+  "y": 600,
+  "rot": 0
  },
  "C17": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "a2d6fe0f050287a6",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "dc15419f4ded2b57",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
   "x": 250,
-  "y": 730
+  "y": 655,
+  "rot": 90
  },
  "R11": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "0113306d2be57dfb",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "5283af3f73543b64",
   "device": "0603WAF1000T5E",
   "sid": "C22775",
-  "x": 380,
-  "y": 730
+  "x": 205,
+  "y": 600,
+  "rot": 180
  },
  "C20": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "cfdf48fa803ca7fc",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "3c59094940b6c856",
   "device": "CL10B103KB8NNNC",
   "sid": "C1589",
-  "x": 510,
-  "y": 730
+  "x": 145,
+  "y": 585,
+  "rot": 270
  },
  "U5": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "0589eb6479d81b60",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "fc12c55e316ad1f2",
   "device": "DRV5055Z3QDBZT",
   "sid": "C3715873",
-  "x": 630,
-  "y": 720
+  "x": 620,
+  "y": 600,
+  "rot": 0
  },
  "C18": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "264b123f61bdd65c",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "212c5a321b4ae357",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 770,
-  "y": 730
+  "x": 570,
+  "y": 655,
+  "rot": 90
  },
  "R12": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "ebf8a59256987fe4",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "d7e30f29b5bfeab5",
   "device": "0603WAF1000T5E",
   "sid": "C22775",
-  "x": 900,
-  "y": 730
+  "x": 525,
+  "y": 600,
+  "rot": 180
  },
  "C21": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "b23bf1364f18a6ac",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "0528f04db4250953",
   "device": "CL10B103KB8NNNC",
   "sid": "C1589",
-  "x": 1020,
-  "y": 730
+  "x": 465,
+  "y": 585,
+  "rot": 270
  },
  "U6": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "e59ae19efc6be1d4",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "e9d7b225002f548d",
   "device": "DRV5055Z3QDBZT",
   "sid": "C3715873",
-  "x": 120,
-  "y": 590
+  "x": 940,
+  "y": 600,
+  "rot": 0
  },
  "C19": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "4cf2b599292895ca",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "7ea371d791ca5a10",
   "device": "CL10B104KB8NNNC",
   "sid": "C1591",
-  "x": 250,
-  "y": 600
+  "x": 890,
+  "y": 655,
+  "rot": 90
  },
  "R13": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "5d5478f04fb2420e",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "b475cc70bfb57080",
   "device": "0603WAF1000T5E",
   "sid": "C22775",
-  "x": 380,
-  "y": 600
+  "x": 845,
+  "y": 600,
+  "rot": 180
  },
  "C22": {
   "page": 3,
-  "pageUuid": "f91692ca796e1b32",
-  "primitiveId": "17857b3b4439fc8c",
+  "pageUuid": "7349c19a927e037b",
+  "primitiveId": "162a7148ddf7c3f8",
   "device": "CL10B103KB8NNNC",
   "sid": "C1589",
-  "x": 510,
-  "y": 600
+  "x": 785,
+  "y": 585,
+  "rot": 270
  }
 }

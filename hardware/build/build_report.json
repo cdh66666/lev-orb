@@ -1,37 +1,56 @@
 {
  "components": 64,
- "wires": 214,
- "nc": 21,
  "pages": {
   "01-电源与接口": {
-   "wired": 61,
-   "wireErrors": [],
-   "ncSet": 4,
-   "ncErrors": [],
-   "persist": "pending=0"
+   "wires": 41,
+   "gnd": 20,
+   "pwr": 7,
+   "labels": 15,
+   "texts": 10,
+   "rects": 5,
+   "ncs": 4,
+   "attrs": 20,
+   "errors": [],
+   "persist": "ok"
   },
   "02-主控MCU": {
-   "wired": 60,
-   "wireErrors": [],
-   "ncSet": 17,
-   "ncErrors": [],
-   "persist": "pending=0"
+   "wires": 45,
+   "gnd": 14,
+   "pwr": 7,
+   "labels": 24,
+   "texts": 14,
+   "rects": 5,
+   "ncs": 17,
+   "attrs": 14,
+   "errors": [],
+   "persist": "ok"
   },
   "03-线圈驱动": {
-   "wired": 66,
-   "wireErrors": [],
-   "ncSet": 0,
-   "ncErrors": [],
-   "persist": "pending=0"
+   "wires": 46,
+   "gnd": 16,
+   "pwr": 6,
+   "labels": 24,
+   "texts": 7,
+   "rects": 2,
+   "ncs": 0,
+   "attrs": 18,
+   "errors": [],
+   "persist": "ok"
   },
   "04-霍尔传感": {
-   "wired": 27,
-   "wireErrors": [],
-   "ncSet": 0,
-   "ncErrors": [],
-   "persist": "pending=0"
+   "wires": 18,
+   "gnd": 9,
+   "pwr": 3,
+   "labels": 6,
+   "texts": 7,
+   "rects": 3,
+   "ncs": 0,
+   "attrs": 12,
+   "errors": [],
+   "persist": "ok"
   }
  },
  "netlist_len": 195800,
- "netlist_consistent": true
+ "netlist_consistent": true,
+ "mismatches": 0
 }

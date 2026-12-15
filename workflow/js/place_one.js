@@ -6,9 +6,15 @@ const sch = await eda.dmt_Schematic.getSchematicInfo(A.schUuid);
 const page = (await eda.dmt_Schematic.getAllSchematicPagesInfo()).find(p => p.uuid === A.pageUuid);
 if (!sch || !page) return { err: 'sch/page not found' };
 
-const hits = await eda.lib_Device.search(A.device, undefined, undefined, undefined, 8, 1);
-const dev = hits.find(h => h.name === A.device);
-if (!dev) return { err: 'device not found: ' + A.device + ' hits=' + hits.map(h => h.name).join('|') };
+// library search occasionally comes back empty right after a document rebuild - retry a few times
+let dev = null, hits = [], tried = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+for (tried = 0; tried < 5 && !dev; tried++) {
+  try { hits = (await eda.lib_Device.search(A.device, undefined, undefined, undefined, 8, 1)) || []; } catch (e) { hits = []; }
+  dev = hits.find(h => h.name === A.device);
+  if (!dev) await sleep(600);
+}
+if (!dev) return { err: 'device not found: ' + A.device + ' tries=' + tried + ' hits=' + hits.map(h => h.name).join('|') };
 
 const res = await eda.sch_SourcePrimitiveComponent.add({
   projectId: pid,

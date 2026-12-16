@@ -1,0 +1,78 @@
+lev-orb 底座板 PCB 布局（布线前）实测记录（2026-12-16）
+============================================================
+环境：嘉立创EDA专业版 V4.1.126（lceda-pro CLI，HALF_OFFLINE，headless 会话）
+工程：hardware/lev-orb-base/lev-orb-base.eprj3
+  · 原理图 ca4b2f5ee66af2dc「底座原理图」（4 页）
+  · PCB 23647d4da74b588c「PCB1」
+  · Board：d60367c8384cf496（dmt_Board.createBoard(schUuid, pcbUuid) 新建，使原理图与 PCB 同板）
+
+[1] 原理图 → PCB 导入
+- 现象：pcb_Document.importChanges({uuid,force}) 及 importChanges(true) 均卡死/超时（190s、560s）并返回 0 器件。
+- 根因：原理图与 PCB1 不在同一个 Board 下，变更导入找不到源。
+- 修复：eda.dmt_Board.createBoard('ca4b2f5ee66af2dc','23647d4da74b588c') 后，按位置参数调用
+  eda.pcb_Document.importChanges('ca4b2f5ee66af2dc', true)（对象参数无效）→ 约 2.2s 返回。
+- 结果：after=64 器件，nets=45，pcb_Document.save()=true；PCB1.epcb2 约 0.9 MB。
+- 尝试 pcb_PrimitiveComponent.create(...) 从库放置器件报「无法在库中定位…」，改为先用 importChanges 放好 64 件，
+  再用 pcb_PrimitiveComponent.modify(id,{x,y,rotation}) 逐件移到布局坐标（rotation 为逆时针角度）。
+
+[2] 布局规格与本地校验（纯数据，不依赖客户端）
+- 规格：hardware/spec/lev-orb-base-pcb.json（mm）—— 板框 R80 圆（128 段）、4×Ø3.2 非金属化安装孔（R73，45°/135°/225°/315°）、
+  顶/底两层 U1 天线禁布区（x 64.5..73.5，y -4.5..16.5 mm，规则 2/5/6/7 = 禁器件/导线/填充/覆铜）、64 个器件坐标、18 条丝印块标签。
+- 生成：python workflow/pcb_layout.py（mm → mil，×39.3701）→ hardware/build/pcb_plan.json
+  校验：ok=true, errors=[], n_components=64, n_texts=18, outline_points=129（闭合 128 边形）
+  检查项：器件旋转后全包围盒在板内（边沿接插件 J1–J4 余量≥0.8mm，其余≥1.5mm）、两两无碰撞（0.05mm 间隙）、
+  不碰安装孔、不侵入天线禁布区（U1 自身除外）、文字标签不压器件/孔/彼此/板边。
+- 首次 check 报 1 条：J4 角点 r=79.1mm 超出 1.5mm 余量 → 边沿 USB-C 连接器放宽为 0.8mm 后通过（连接器仍需靠板边出线）。
+
+[3] 下发到 PCB1（工作流脚本）
+- workflow/js/pcb_apply_layout.js（args: {plan}，4.3s）：
+  steps = ['moved 64 components','cleaned 27 old furniture primitives','outline created (128 segments)',
+           'mounting holes created: 4','keepouts created: 2','texts created: 18']，warnings=[]，save=true，nComp=64。
+  · 板框：pcb_PrimitivePolyline.create('', 11, createPolygon(129 点闭合折线), 10, false)
+  · 安装孔：pcb_PrimitivePad.create(12, 'MH1'..'MH4', x,y, 0, ['ELLIPSE',126,126], '', ['ROUND',125.98], ..., plated=false)
+  · 禁布区：pcb_PrimitiveRegion.create(layer 1/2, complexPolygon, [2,5,6,7], name, 10, false)
+  · 丝印：pcb_PrimitiveString.create(3, x,y, text, 'default', size_mil, line_mil, 3, 0, false, 0, false, false)
+
+[4] 编辑器回读校验（workflow/js/pcb_status.js，结果见 hardware/build/pcb_layout_report.json）
+- components = 64（与 pcb_plan.json 逐件比对 x/y/rot：mismatches = 0）
+- pads = 239，带网络焊盘覆盖 nets = 45（导入网络全部保留）
+- outline = 1（layer 11，线宽 10mil）；mounting_holes = 4（MH1..MH4，layer 12，null net，hole ['ROUND',125.98]）
+- keepout regions = 2（layer 1 与 2，rules = "2,6,5,7"）
+- silkscreen labels = 18（layer 3）
+
+[5] 踩坑与修正
+- 禁布区名称不落盘：getState_RegionName() 返回 undefined；第二次下发时旧的 2 个区域未被清理又新建 2 个（共 4 个）。
+  修正：pcb_apply_layout.js 改为「列出全部区域（失败时重新激活 PCB 标签页重试）→ 全部删除 → 重建 2 个」；
+  重跑 cleaned 27 = 1 outline + 4 regions + 4 holes + 18 texts，最终区域 = 2。
+- pcb_PrimitiveRegion.getAll() 在标签页非激活时可能返回 null 或抛 "reading 'map'"，重新 openDocument/activate 后正常。
+- 截图缩放：dmt_EditorControl.zoomToRegion(...) 返回 true 但 headless 渲染结果不变；
+  改用 dmt_EditorControl.zoomTo(cx, cy, scale, tab)，实测 scale≈10000/可见宽度(mil)，等待 ~1.8s 后 getCurrentRenderedAreaImage 才得到局部图。
+- 丝印压字（目检局部截图）：初版块标签 BOOT / RESET / USER 与 SW2 / SW1 / SW3 的位号丝印重叠 → 上移：
+  BOOT (42.0,47.0)→(42.0,48.9)mm；RESET (50.6,36.4)→(50.6,38.6)mm；USER (31.6,56.0)→(31.6,58.2)mm；
+  重新下发并重拍按键区截图复核，三者与 SW1–SW3 位号已分离。文本检查并入 pcb_layout.py 与 test_05。
+- 封装库位号丝印随器件旋转（180°/270° 的 0603 位号会倒置/竖排），属库内定义且无公开 API 单独改写；本版接受，
+  仅保证块标签横排清晰、不压焊盘。
+
+[6] 测试
+$ python tests/test_05_pcb_layout.py
+components: 64 | outline: R80mm / 128 seg | holes: 4x NPTH 3.2mm @R73 | keepouts: 2 | labels: 18 | collisions: 0
+PASS test_05_pcb_layout
+
+$ python tests/run_all.py
+PASS test_01_toolchain.py  PASS test_01_toolchain
+PASS test_02_project_files.py  PASS test_02_project_files
+PASS test_03_netlist_contract.py  PASS test_03_netlist_contract
+PASS test_04_erc_clean.py  PASS test_04_erc_clean
+PASS test_05_pcb_layout.py  PASS test_05_pcb_layout
+
+5/5 passed
+
+[7] 预览（hardware/build/preview/）
+- pcb_layout_review.png   1600×3276 评审图：全板 + ①电源区 ②霍尔簇 ③北区(Y 轴) ④南区(X 轴) ⑤东区(主控/接口) ⑥按键区
+- pcb_layout_full.png / pcb_layout_power.png / pcb_layout_hall.png / pcb_layout_north.png /
+  pcb_layout_south.png / pcb_layout_east.png / pcb_layout_switches.png
+- 均为嘉立创EDA专业版真实渲染（pcb_export_png.js 导出）；蓝色直线为未布线飞线，不是走线。
+
+[8] 状态与下一步
+- 当前：布局完成、已保存到 PCB1.epcb2；未布线（电源/信号/GND 覆铜均未开始；DRC、Gerber/BOM/坐标文件未开始）。
+- 下一步（待用户确认布局后）：顶层信号布线 + 底层 GND 覆铜、电源加粗、USB-C 差分、过孔、DRC 清零，再出制造文件。

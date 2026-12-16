@@ -1,0 +1,57 @@
+{
+ "project": "lev-orb-base",
+ "pcb": "PCB1",
+ "pcbUuid": "23647d4da74b588c",
+ "schematicUuid": "ca4b2f5ee66af2dc",
+ "board": {
+  "shape": "circle",
+  "diameter_mm": 160.0,
+  "layers": 2,
+  "thickness_mm": 1.6,
+  "outline_layer": 11,
+  "outline_width_mil": 10,
+  "outline_segments": 128
+ },
+ "editor_verification": {
+  "components": 64,
+  "total_pads": 239,
+  "nets_with_pads": 45,
+  "components_matching_plan": 64,
+  "placement_mismatches": 0,
+  "outline_primitives": 1,
+  "mounting_holes": 4,
+  "keepout_regions": 2,
+  "keepout_layers": [
+   1,
+   2
+  ],
+  "keepout_rules": [
+   "2,6,5,7"
+  ],
+  "silk_labels": 18
+ },
+ "rules": {
+  "mounting_holes": "4 x NPTH dia3.2mm @ R73mm (45/135/225/315 deg)",
+  "antenna_keepout": "U1 antenna end, top+bottom layers, rect x64.5..73.5 y-4.5..16.5 mm, no component/wire/fill/pour",
+  "floorplan": "power left arc | hall cluster center (R23mm) | Y drive north + J3 Y coil | X drive south + J2 X coil | MCU/USB-C/UART/switches east"
+ },
+ "local_checks": {
+  "component_collisions": 0,
+  "components_outside_board": 0,
+  "keepout_intrusions": 0,
+  "label_overlaps": 0,
+  "tests": "tests/test_05_pcb_layout.py PASS"
+ },
+ "previews": [
+  "hardware/build/preview/pcb_layout_review.png",
+  "pcb_layout_full.png",
+  "pcb_layout_power.png",
+  "pcb_layout_hall.png",
+  "pcb_layout_north.png",
+  "pcb_layout_south.png",
+  "pcb_layout_east.png",
+  "pcb_layout_switches.png"
+ ],
+ "status": "PLACED_UNROUTED",
+ "next_step": "After user review: top-layer signal routing, bottom GND pour, power widening, USB-C pair, DRC, then Gerber/BOM/Centroid export"
+}

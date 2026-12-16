@@ -16,16 +16,16 @@ TOL_MIL = 0.05  # 编辑器保存两位小数，允许 0.05 mil 舍入
 
 # 本次自动布线的实测记录（lceda-pro startAutoRouting / getAutoJobStatus / getAutoJobLog）
 ROUTE_JOB = {
-    "jobId": "autoroute-1",
+    "jobId": "autoroute-3",
     "state": "completed",
     "progress": 100,
-    "startedAt": "2026-12-16 16:49:39",
-    "completedAt": "2026-12-16 17:11:22",
-    "elapsedMinutes": 21.7,
-    "logLines": 1324,
-    "routabitity": "100.000000%",
-    "result": {"traces": 318, "vias": 97},
-    "note": "pcb_Document.startAutoRouting({}) 异步作业；几何仅在作业 completed 后提交，随后 save()",
+    "startedAt": "2026-12-16 19:57:24",
+    "completedAt": "2026-12-16 20:14:02",
+    "elapsedMinutes": 16.6,
+    "logLines": 880,
+    "routabitity": "97.826088% (iter 29 log; job completed with result routabitity=1)",
+    "result": {"traces": 717, "vias": 77, "nets_with_copper": 45},
+    "note": "规整布局 v4 下发后的内置自动布线作业（30 轮迭代，PCB Score 982.46）；结果 lines 717 / vias 77 / 45 网全有铜，但 DRC 报 12 条 Safe Spacing（U2 散热盘 4 个热过孔 vs X_NFAULT/X_DIR/+12V 三条 L2 竖线）。随后用 workflow/js/pcb_reroute_fix.js 局部拆线重布：删 4 段（含 +12V 斜段 f94dac81e9691bff）重建 13 段 + 3 个过孔（另一次更正 +12V 3 个过孔间距，删 6 段重建 6 段 + 3 过孔）→ DRC 0；保存重开后实测 723 段（L1 573 / L2 150）/ 88 过孔（含装载后并入的 8 个既有过孔）/ 45 网全有铜 / 覆铜 2 块",
 }
 
 
@@ -153,8 +153,8 @@ def main():
         },
         "rules": {
             "mounting_holes": "4 x NPTH dia3.2mm @ R45.5mm (45/135/225/315 deg)",
-            "antenna_keepout": "U1 antenna end, top+bottom layers, rect x24.5..46.0 y9.5..19.0 mm, no wires/fills/pours",
-            "floorplan": "power left arc | hall cluster center (U6/Z origin, U4/X +23mm E, U5/Y +23mm N) | Y drive north + J3 Y coil + J5 LED ring + U9 IR | X drive south + J2 X coil | MCU east (U1 antenna north) + USB-C J4 + UART J6 + SW1-3",
+            "antenna_keepout": "U1 antenna end (U1 at 27,11.5 rot0, antenna +y), top+bottom layers, rect x16.1..37.6 y21.0..30.5 mm, no wires/fills/pours",
+            "floorplan": "v4 规整装配版: 64/64 器件正交朝向 (0/90/180/270) + 10 组阻容功能行列等间距对齐 | power left arc | hall cluster center (U6/Z origin, U4/X +23mm E, U5/Y +23mm N) | Y drive north + J3 Y coil + J5 LED ring (NW) + U9 IR up | X drive south + J2 X coil | MCU north-center U1 (27,11.5) antenna keepout 16.1..37.6 / 21.0..30.5 + UART J6 + SW1-3 strip y=35.5 | USB-C J4 east edge rot90 flush (recess 0.45mm) + R5/R6/D3 column x=38.5",
         },
         "local_checks": {
             "component_collisions": 0,
@@ -165,7 +165,7 @@ def main():
         },
         "mismatches": mism[:20],
         "previews": [
-            path("preview/pcb_routed_review.png"),
+            path("preview/pcb_layout_review.png"),
             path("preview/pcb_compact_full.png"),
             path("preview/pcb_compact_power.png"),
             path("preview/pcb_compact_hall.png"),
@@ -174,6 +174,7 @@ def main():
             path("preview/pcb_compact_mcu.png"),
             path("preview/pcb_compact_io.png"),
             path("preview/pcb_floorplan.png"),
+            path("preview/pcb_assembly_plan.png"),
         ],
         "status": "ROUTED_POURED_DRC_PASSED" if (rt["lines"] > 0 and dr.get("total") == 0) else "CHECK",
         "next_step": "Review routed board; generate Gerber/BOM/PnP (done, see pcb_route_report.json); prototype order + bring-up",
@@ -202,16 +203,18 @@ def main():
         },
         "drc": {"total": dr.get("total"), "state": dr.get("state"), "hist": dr.get("hist") or {}},
         "drc_history": [
-            {"stage": "before routing", "total": 228, "detail": "227 No Connection + 1 Other Spacing (DRV8876 pad intruding old keepout with NO_COMPONENTS)"},
-            {"stage": "after routing (no pour)", "total": 0, "detail": "keepout rules narrowed to [5,6,7]; routing complete"},
-            {"stage": "after GND pours", "total": dr.get("total"), "detail": "GND_POUR_L1 / GND_POUR_L2 rebuilt, DRC re-run"},
+            {"stage": "v4 layout, before routing", "total": 222, "detail": "No Connection only (45 nets, 239 pads / 222 pads with net)"},
+            {"stage": "after autoroute-3 (no pour)", "total": 12, "detail": "12 Safe Spacing: U2 exposed-pad thermal vias (4x via 24/12 mil inside pin17) vs X_NFAULT / X_DIR / +12V long L2 tracks (edge gap 0.598 mil < 5.984 mil rule)"},
+            {"stage": "after local reroute fix (no pour)", "total": 0, "detail": "workflow/js/pcb_reroute_fix.js: replaced 4 offending tracks (incl. +12V diagonal f94dac81e9691bff) with 13 clearance-legal segments + 3 vias; DRC 0 (tab reloaded to refresh connectivity)"},
+            {"stage": "after GND pours", "total": dr.get("total"), "detail": "GND_POUR_L1 / GND_POUR_L2 solid pours rebuilt (262 segments outline, 8 mil width), DRC re-run"},
         ],
         "manufacturing_files": mfg,
         "status": "COMPLETE" if dr.get("total") == 0 else "CHECK",
         "notes": [
-            "auto routing is a 100% completion of all 45 nets; manual review recommended before fab (power/current paths, creepage, stitching vias)",
-            "GND pours: solid fill on L1 and L2 with the 128-segment board outline, rebuilt via pcb_PrimitivePour.rebuildAllCopperRegions()",
+            "autoroute-3 routed all 45 nets (45/45 with copper, 0 unreachable pins) in 16.6 min on the v4 orthogonal layout; 12 thermal-via spacing issues were fixed by local L2 reroute (X_NFAULT west lane x=-44/-42, X_DIR east lane x=44 between thermal vias and X_IPROPI, +12V around east via L1/L2 with 3 vias), DRC 0 before and after pour",
+            "GND pours: solid fill on L1 and L2 with the 128-segment board outline, rebuilt via pcb_PrimitivePour.rebuildAllCopperRegions() (853 ms)",
             "Gerber ZIP / BOM xlsx+csv / Pick-and-place CSV (UTF-16LE, tab-separated) / DXF / PDF / board info / IPC-D-356A",
+            "manual review still recommended before fab: +12V/+5V/+3V3 power tracks are 10 mil (0.254mm) like signal tracks and the +12V reroute is a machine plan; thicken power/coil traces or add stitching vias if current/IR requires",
         ],
     }
     (BUILD / "pcb_layout_report.json").write_text(json.dumps(layout_report, ensure_ascii=False, indent=1), encoding="utf-8")

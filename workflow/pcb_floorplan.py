@@ -43,12 +43,12 @@ def main():
     def Y(y): return cy - y * S
 
     zones = [
-        ("①", "电源（左弧）", "DC-005 12V → B340A 防反接 → LM2596S-5.0（100 µH）→ AMS1117-3.3", (255, 150, 60), (-31.0, -7.5, 18.5, 24.0)),
-        ("②", "霍尔簇（板心 R23）", "U6/Z 在原点，U4/X 东 23 mm，U5/Y 北 23 mm；各自 RC 贴脚", (70, 200, 240), (-1.0, 8.0, 14.0, 21.5)),
-        ("③", "北区 · Y 线圈驱动", "U3 DRV8876 + 自举/VM 退耦 → J3 端子；J5 灯环座、U9 红外", (120, 190, 90), (1.0, 37.0, 23.0, 12.5)),
-        ("④", "南区 · X 线圈驱动", "U2 DRV8876（与北区镜像）→ J2 端子", (170, 120, 240), (0.0, -36.5, 21.0, 12.5)),
-        ("⑤", "主控（东）", "U1 ESP32-S3-WROOM-1 天线朝上；C25–C27 / R1 去耦", (80, 140, 250), (35.0, 3.5, 14.0, 18.0)),
-        ("⑥", "接口 / 按键", "J4 USB-C、J6 UART0、SW1–3；D3/R5/R6/C28", (255, 110, 120), (31.0, -24.0, 18.0, 17.5)),
+        ("①", "电源（左弧）", "DC-005 12V（朝西）→ B340A → LM2596S-5.0（100 µH）→ AMS1117-3.3；C8/C5/C6 滤波列 x=1", (255, 150, 60), (-30.5, -7.0, 18.5, 24.0)),
+        ("②", "霍尔簇（板心 R23）", "U6/Z 原点，U4/X 东 23、U5/Y 北 23；RC 成行成列（4/2.5 mm 等间距）", (70, 200, 240), (-1.0, 8.0, 14.0, 21.0)),
+        ("③", "北区 · Y 驱动 / 按键 / 灯环", "U3 → J3；SW3/2/1 直线 y=35.5（7.4 mm）；J5 (-15,31.5)；C12/C16 自举对", (120, 190, 90), (-8.5, 34.5, 17.5, 15.5)),
+        ("④", "南区 · X 线圈驱动", "U2 DRV8876 → J2 端子（0,-45.2）；R7/R9/R14 成行 4 mm；C11/C13 对称", (170, 120, 240), (0.0, -36.5, 21.0, 12.0)),
+        ("⑤", "主控（北中）", "U1 ESP32-S3（27.0,11.5）天线朝北；天线禁布区随移 16.1–37.6 / 21.0–30.5", (80, 140, 250), (26.0, 14.0, 12.5, 15.0)),
+        ("⑥", "接口 / USB 器件（东）", "J4 USB-C 东缘 rot90（内凹 0.45）；U9 朝上（32,-1）；R5/R6/D3 列；UART0 J6", (255, 110, 120), (36.0, -8.0, 16.0, 24.0)),
     ]
 
     d.ellipse([X(-R), Y(R), X(R), Y(-R)], fill=BOARD, outline=EDGE, width=4)
@@ -87,8 +87,8 @@ def main():
             d.text((X(p["x_mm"]) - 9, Y(p["y_mm"]) - 9), des, font=font(13, True), fill=(255, 255, 255))
 
     # title
-    d.text((64, 40), "lev-orb 底座板 · Ø100 mm 紧凑布局", font=font(46, True), fill=TXT)
-    d.text((66, 106), "2 层 FR-4 · 1.6 mm · 64 器件 / 239 焊盘 / 45 网络 · 4×Ø3.2 非金属化孔（R45.5）",
+    d.text((64, 40), "lev-orb 底座板 · Ø100 mm 规整装配版 v4（正交朝向 + 行列对齐）", font=font(42, True), fill=TXT)
+    d.text((66, 106), "2 层 FR-4 · 1.6 mm · 64 器件 / 45 网络 · 4×Ø3.2 孔（R45.5）· 紧固件禁布 R3.5 · 大件间距 ≥0.8 mm · 64/64 正交朝向",
            font=font(22), fill=SUB)
 
     # legend panel
@@ -117,8 +117,8 @@ def main():
     d.text((lx + 36, y + 31), "禁走线 / 填充 / 覆铜；仅 U1 自身", font=f_desc, fill=SUB)
     y += 100
     d.line([lx, y, W - 48, y], fill=(40, 52, 78), width=2)
-    d.text((lx, y + 14), "64 器件 · 0 碰撞 · 0 越界", font=font(20, True), fill=TXT)
-    d.text((lx, y + 46), "5 可运行测试（布局契约）", font=font(18), fill=SUB)
+    d.text((lx, y + 14), "64 器件 · 0 碰撞 · 10 组行列对齐", font=font(20, True), fill=TXT)
+    d.text((lx, y + 46), "接口内凹 0.70/0.45 mm · 5 测试（布局/机械契约）", font=font(17), fill=SUB)
 
     # dimension line
     y0 = Y(-R) + 50
@@ -129,7 +129,7 @@ def main():
     lw = d.textlength(label, font=font(26, True))
     d.rectangle([cx - lw / 2 - 16, y0 - 24, cx + lw / 2 + 16, y0 + 22], fill=BG)
     d.text((cx - lw / 2, y0 - 20), label, font=font(26, True), fill=ACC)
-    d.text((64, 1548), "来源：hardware/spec/lev-orb-base-pcb.json + hardware/build/pcb_geom_mil.json；图只做分区示意，坐标以计划 JSON 为准。",
+    d.text((64, 1548), "来源：hardware/spec/lev-orb-base-pcb.json + pcb_geom_mil.json；装配/接口细节见 pcb_assembly_plan.png，坐标以计划 JSON 为准。",
            font=font(18), fill=(110, 124, 150))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

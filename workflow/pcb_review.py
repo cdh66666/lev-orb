@@ -33,12 +33,12 @@ def fit(img, w):
 def main():
     full = Image.open(PRE / "pcb_compact_full.png").convert("RGB")
     cells = [
-        ("pcb_compact_power.png", "① 电源区（左弧）", "DC-005 12V → B340A 防反接 → LM2596S-5.0（100µH）→ AMS1117-3.3；红=顶层铜，蓝=底层"),
-        ("pcb_compact_hall.png", "② 霍尔簇（板心）", "U6/Z 在原点，U4/X 东 23mm，U5/Y 北 23mm；RC 贴脚，45° 斜线进主控"),
-        ("pcb_compact_north.png", "③ 北区（Y 轴）", "U3 DRV8876 + 自举/VM 退耦 → J3 Y 线圈端子；J5 灯环座 + U9 红外 + SW2/SW3"),
-        ("pcb_compact_south.png", "④ 南区（X 轴）", "U2 DRV8876（与北区镜像）→ J2 X 线圈端子"),
-        ("pcb_compact_mcu.png", "⑤ 东区（主控）", "U1 ESP32-S3-WROOM-1 天线朝上 + 顶/底禁布区；C25–C27 / R1 去耦"),
-        ("pcb_compact_io.png", "⑥ 接口 / 按键", "J4 USB-C（DP/DN/CC）、J6 UART0、D3/R5/R6/C28、MH4"),
+        ("pcb_compact_power.png", "① 电源区（左弧）", "J1 DC-005 朝西贴边（内凹 0.70mm）→ B340A → LM2596S-5.0（100µH）→ AMS1117-3.3；C8/C5/C6 滤波列 x=1；红=顶层铜，蓝=底层"),
+        ("pcb_compact_hall.png", "② 霍尔簇（板心）", "U6/Z 原点，U4/X 东 23mm，U5/Y 北 23mm；RC 成行成列（4 / 2.5mm 等间距）"),
+        ("pcb_compact_north.png", "③ 北区（Y 驱动 / 灯环 / 按键排）", "U3 DRV8876 → J3 Y 端子；J5 灯环座 (-15,31.5)；SW3/2/1 直线 y=35.5、7.4mm；C12/C16 自举对；U9 红外"),
+        ("pcb_compact_south.png", "④ 南区（X 轴）", "U2 DRV8876 → J2 X 线圈端子（0,-45.2）；R7/R9/R14 成行 4mm；C11/C13 对称"),
+        ("pcb_compact_mcu.png", "⑤ 主控 / 红外（北中 + 东）", "U1 ESP32-S3 (27.0,11.5) 天线朝北，禁布区随移 16.1–37.6 / 21.0–30.5；U9 (32,-1) 感光面朝上；去耦/配置两行 4mm"),
+        ("pcb_compact_io.png", "⑥ 接口（USB-C 东缘 / UART / USB 列）", "J4 USB-C 东缘 rot90（内凹 0.45mm）、R5/R6/D3 列 x=38.5 间距 5mm、C28、J6 UART0、MH4 紧固件禁布"),
     ]
     colw = (W - 2 * PAD - GAP) // 2
     full_w = 1080
@@ -56,15 +56,15 @@ def main():
     f_foot = font(FONT_R, 17)
 
     # header
-    d.text((PAD, 34), "lev-orb 底座板 · PCB 布线 / 覆铜评审（紧凑 Ø100）", font=f_title, fill=TITLE)
-    d.text((PAD, 96), "Ø100 mm 圆形 FR-4 · 2 层 / 1.6 mm · 64 器件 / 45 网络 · 832 段走线 + 105 过孔 + 双面 GND 实心覆铜 · DRC 0 违规",
+    d.text((PAD, 34), "lev-orb 底座板 · 布线 / 覆铜评审（规整装配版 v4 · Ø100）", font=f_title, fill=TITLE)
+    d.text((PAD, 96), "Ø100 · 2 层 1.6mm · 64 器件 / 45 网 · autoroute-3 16.6 min → 局部重布 12→0 → 723 段 / 88 过孔 · 双面 GND 覆铜 · DRC 0 · 64/64 正交 · 10 组行列",
            font=f_sub, fill=SUB)
 
     # full board
     fx = (W - full_w) // 2
     im.paste(fit(full, full_w), (fx, header_h))
     d.rectangle([fx - 1, header_h - 1, fx + full_w, header_h + full_h], outline=LINE)
-    cap = "全板（嘉立创EDA专业版渲染）：R=50 mm 圆板 · 自动布线 100% 布通 · 顶层红 / 底层蓝，大面积红/蓝为 GND 覆铜"
+    cap = "全板：Ø100 圆板 · autoroute-3 布通 45/45 网，局部重布后 DRC 0 · USB-C 东缘正交贴边 · 3 按键直线 7.4mm · 顶层红 / 底层蓝 · 色块为双面 GND 覆铜"
     tw = d.textlength(cap, font=f_cap)
     d.text(((W - tw) / 2, header_h + full_h + 14), cap, font=f_cap, fill=TEXT)
 
@@ -89,7 +89,7 @@ def main():
         if col == 1:
             y += ch + cap_h + GAP
 
-    d.text((PAD, H - 32), "数据来源：hardware/build/pcb_plan.json ← hardware/spec/lev-orb-base-pcb.json；截图 workflow/pcb_capture.py（pcb_export_png.js）",
+    d.text((PAD, H - 32), "数据来源：hardware/build/pcb_plan.json ← hardware/spec/lev-orb-base-pcb.json（含 mechanical 规则）；截图 workflow/pcb_capture.py；装配示意 workflow/pcb_assembly_plan.py",
            font=f_foot, fill=(110, 124, 150))
     out = PRE / "pcb_layout_review.png"
     im.save(out, optimize=True)

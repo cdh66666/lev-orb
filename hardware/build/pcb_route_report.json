@@ -2,34 +2,35 @@
  "project": "lev-orb-base",
  "pcbUuid": "23647d4da74b588c",
  "generatedBy": "workflow/pcb_verify.py",
- "checkedAt": "2026-12-16 17:17:32",
+ "checkedAt": "2026-12-16 20:50:22",
  "board": {
   "diameter_mm": 100.0,
   "layers": 2,
   "thickness_mm": 1.6
  },
  "auto_routing_job": {
-  "jobId": "autoroute-1",
+  "jobId": "autoroute-3",
   "state": "completed",
   "progress": 100,
-  "startedAt": "2026-12-16 16:49:39",
-  "completedAt": "2026-12-16 17:11:22",
-  "elapsedMinutes": 21.7,
-  "logLines": 1324,
-  "routabitity": "100.000000%",
+  "startedAt": "2026-12-16 19:57:24",
+  "completedAt": "2026-12-16 20:14:02",
+  "elapsedMinutes": 16.6,
+  "logLines": 880,
+  "routabitity": "97.826088% (iter 29 log; job completed with result routabitity=1)",
   "result": {
-   "traces": 318,
-   "vias": 97
+   "traces": 717,
+   "vias": 77,
+   "nets_with_copper": 45
   },
-  "note": "pcb_Document.startAutoRouting({}) 异步作业；几何仅在作业 completed 后提交，随后 save()"
+  "note": "规整布局 v4 下发后的内置自动布线作业（30 轮迭代，PCB Score 982.46）；结果 lines 717 / vias 77 / 45 网全有铜，但 DRC 报 12 条 Safe Spacing（U2 散热盘 4 个热过孔 vs X_NFAULT/X_DIR/+12V 三条 L2 竖线）。随后用 workflow/js/pcb_reroute_fix.js 局部拆线重布：删 4 段（含 +12V 斜段 f94dac81e9691bff）重建 13 段 + 3 个过孔（另一次更正 +12V 3 个过孔间距，删 6 段重建 6 段 + 3 过孔）→ DRC 0；保存重开后实测 723 段（L1 573 / L2 150）/ 88 过孔（含装载后并入的 8 个既有过孔）/ 45 网全有铜 / 覆铜 2 块"
  },
  "copper": {
-  "track_segments": 832,
+  "track_segments": 723,
   "track_segments_by_layer": {
-   "1": 628,
-   "2": 204
+   "1": 573,
+   "2": 150
   },
-  "vias": 105,
+  "vias": 88,
   "pours": [
    {
     "getState_PourName": "GND_POUR_L1",
@@ -101,19 +102,24 @@
  },
  "drc_history": [
   {
-   "stage": "before routing",
-   "total": 228,
-   "detail": "227 No Connection + 1 Other Spacing (DRV8876 pad intruding old keepout with NO_COMPONENTS)"
+   "stage": "v4 layout, before routing",
+   "total": 222,
+   "detail": "No Connection only (45 nets, 239 pads / 222 pads with net)"
   },
   {
-   "stage": "after routing (no pour)",
+   "stage": "after autoroute-3 (no pour)",
+   "total": 12,
+   "detail": "12 Safe Spacing: U2 exposed-pad thermal vias (4x via 24/12 mil inside pin17) vs X_NFAULT / X_DIR / +12V long L2 tracks (edge gap 0.598 mil < 5.984 mil rule)"
+  },
+  {
+   "stage": "after local reroute fix (no pour)",
    "total": 0,
-   "detail": "keepout rules narrowed to [5,6,7]; routing complete"
+   "detail": "workflow/js/pcb_reroute_fix.js: replaced 4 offending tracks (incl. +12V diagonal f94dac81e9691bff) with 13 clearance-legal segments + 3 vias; DRC 0 (tab reloaded to refresh connectivity)"
   },
   {
    "stage": "after GND pours",
    "total": 0,
-   "detail": "GND_POUR_L1 / GND_POUR_L2 rebuilt, DRC re-run"
+   "detail": "GND_POUR_L1 / GND_POUR_L2 solid pours rebuilt (262 segments outline, 8 mil width), DRC re-run"
   }
  ],
  "manufacturing_files": [
@@ -127,33 +133,34 @@
   },
   {
    "file": "hardware/build/manufacturing/dxf_lev-orb-base-dxf.dxf",
-   "bytes": 2958141
+   "bytes": 2924419
   },
   {
    "file": "hardware/build/manufacturing/gerber_lev-orb-base-gerber.zip",
-   "bytes": 1115891
+   "bytes": 1093208
   },
   {
    "file": "hardware/build/manufacturing/ipc356_lev-orb-base-ipc356.356a",
-   "bytes": 45234
+   "bytes": 41617
   },
   {
    "file": "hardware/build/manufacturing/pdf_lev-orb-base-pdf.pdf",
-   "bytes": 1403979
+   "bytes": 1360808
   },
   {
    "file": "hardware/build/manufacturing/pinfo_lev-orb-base-info.txt",
-   "bytes": 728
+   "bytes": 725
   },
   {
    "file": "hardware/build/manufacturing/pnp_lev-orb-base-cpl.csv",
-   "bytes": 26156
+   "bytes": 26014
   }
  ],
  "status": "COMPLETE",
  "notes": [
-  "auto routing is a 100% completion of all 45 nets; manual review recommended before fab (power/current paths, creepage, stitching vias)",
-  "GND pours: solid fill on L1 and L2 with the 128-segment board outline, rebuilt via pcb_PrimitivePour.rebuildAllCopperRegions()",
-  "Gerber ZIP / BOM xlsx+csv / Pick-and-place CSV (UTF-16LE, tab-separated) / DXF / PDF / board info / IPC-D-356A"
+  "autoroute-3 routed all 45 nets (45/45 with copper, 0 unreachable pins) in 16.6 min on the v4 orthogonal layout; 12 thermal-via spacing issues were fixed by local L2 reroute (X_NFAULT west lane x=-44/-42, X_DIR east lane x=44 between thermal vias and X_IPROPI, +12V around east via L1/L2 with 3 vias), DRC 0 before and after pour",
+  "GND pours: solid fill on L1 and L2 with the 128-segment board outline, rebuilt via pcb_PrimitivePour.rebuildAllCopperRegions() (853 ms)",
+  "Gerber ZIP / BOM xlsx+csv / Pick-and-place CSV (UTF-16LE, tab-separated) / DXF / PDF / board info / IPC-D-356A",
+  "manual review still recommended before fab: +12V/+5V/+3V3 power tracks are 10 mil (0.254mm) like signal tracks and the +12V reroute is a machine plan; thicken power/coil traces or add stitching vias if current/IR requires"
  ]
 }

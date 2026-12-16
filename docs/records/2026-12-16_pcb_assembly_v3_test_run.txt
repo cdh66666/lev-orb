@@ -1,0 +1,154 @@
+lev-orb · 底座板 Ø100：机械装配 v3 → 规整正交 v4 → autoroute-3 → 局部重布 → 覆铜 → DRC 0 → 制造文件
+日期: 2026-12-16（第 7、8 轮）
+环境: 嘉立创EDA专业版 4.1.126 (lceda-pro CLI, headless) · Windows · Python 3.13
+会话: 2704feb8-fdfc-4b3a-87f3-a187c1e5932e（打开 hardware/lev-orb-base/lev-orb-base.eprj3）
+PCB: PCB1 23647d4da74b588c（与原理图 ca4b2f5ee66af2dc 同在 Board d60367c8384cf496）
+
+=====================================================================
+第 7 轮（v3 机械装配版 · 已被第 8 轮 v4 取代）
+=====================================================================
+[L1] 规格扩展（hardware/spec/lev-orb-base-pcb.json）
+- mechanical: mount_fastener_keepout_mm 3.5 / min_big_part_gap_mm 0.8 / big_part_min_size_mm 5.0
+- edge_interfaces: J1 西、J4 径向、J2/J3 南北、face_offset_mm / max_recess_mm
+- buttons: SW3/SW2/SW1 共线 y=35.5，x=10.0 / 17.4 / 24.8，pitch 7.4mm
+- v3 动作: J4 径向 -30° rot60；J5 移西北 (-15,31.5)；U1/L1/D3 避让安装孔紧固件
+- 新增 docs/07-机械装配与接口说明.md、workflow/pcb_assembly_plan.py（preview/pcb_assembly_plan.png）
+[L2] 机械校验: python workflow/pcb_layout.py → ok=true，64 件/19 丝印/0 碰撞
+[L3] 布局下发与回读: 64 件 0 偏差（239 焊盘 / 45 网）
+[L4] 自动布线 autoroute-2:
+  - 结果 784 段 / 88 过孔，routabitity 91.3%（6 个引脚不可达）
+  - DRC 12 条 spacing
+  - 结论: 斜置器件 + 非正交行列使自动布线质量变差 → 第 8 轮改规整正交 v4
+
+=====================================================================
+第 8 轮（v4 规整布局 + autoroute-3 + 局部重布 → DRC 0）
+=====================================================================
+[1] 规整布局 v4（hardware/spec/lev-orb-base-pcb.json）
+- 64/64 器件正交朝向 rot ∈ {0,90,180,270}
+- 10 组功能行列等间距（同轴坐标差 ≤0.05mm、同 rot、pitch 2.5/4.0/5.0/11.0mm、单调）：
+  * Y 霍尔滤波列 x=0  y=14.5/17.0/19.5 rot180 pitch2.5  C18/R12/C21
+  * Z 霍尔滤波行 y=-4.5 x=-4.0/0/4.0 rot0 pitch4.0       C19/R13/C22
+  * X 霍尔滤波列 x=15.5/18.0/20.5 y=0 rot90 pitch2.5    C17/R11/C20
+  * Y 配置行 y=27 x=-5/-1/3 rot0 pitch4.0               R15/R10/R8
+  * Y 自举对 y=30.5 x=-5.5/5.5 rot90 pitch11.0          C12/C16
+  * X 配置行 y=-27 x=-5/-1/3 rot0 pitch4.0              R14/R9/R7
+  * X 自举对 y=-30.5 x=-5.5/5.5 rot90 pitch11.0         C11/C13
+  * MCU 去耦行 y=-8.5 x=24.5/28.5/32.5 rot0 pitch4.0    R2/C26/C25
+  * MCU 配置行 y=-12.5 x=24.5/28.5/32.5 rot0 pitch4.0   R1/C27/R3
+  * USB 列 x=38.5 y=-6.5/-11.5/-16.5 rot90 pitch5.0     R5/R6/D3
+- J4 USB-C: (44.33, 0) rot90 正东，东缘贴边内凹 0.45mm（取代 v3 斜贴）
+- U1: (27.0, 11.5) rot0 天线朝 +y；禁布区 ANT_KEEPOUT_TOP/BOTTOM 随移
+  rect x16.1–37.6 / y21.0–30.5 mm，规则 [5,6,7]
+- U9 IR (32,-1) rot0 + C23 (37,-1) rot90
+- 丝印 19 条（COMPACT BASE REV 3.0 / USB-C / IR SYNC / ESP32-S3 等）
+- 校验: python workflow/pcb_layout.py
+  → ok=true, errors=[], n_components=64, n_texts=19, outline_points=129,
+    mechanical.edge_recess_mm {J1:0.7, J4:0.45}, buttons SW3/SW2/SW1 = 10.0/17.4/24.8 @y35.5,
+    n_rows=10
+- 契约测试: python tests/test_05_pcb_layout.py
+  → components: 64 | outline: R50mm / 128 seg | holes: 4x NPTH 3.2mm @R45.5 (3.5mm keepout)
+    | keepouts: 2 | labels: 19 | edge: J1=0.70 / J4=0.45 (east) | buttons: 3 @ 7.4mm
+    | orthogonal: 64 | rows: 10 | collisions: 0
+    PASS test_05_pcb_layout
+
+[2] 清旧铜 + 下发 v4 布局
+- workflow/js/pcb_clear_copper.js: 逐个 await delete Line/Via/Pour
+- workflow/js/pcb_apply_layout.js（plan=pcb_plan.json）
+  → moved 64 components / cleaned 7 old furniture primitives / outline 128 segments /
+    mounting holes 4 / keepouts 2 / texts 19 / save=true / nComp=64
+
+[3] 自动布线 autoroute-3（内置 auto-router 异步作业）
+- 启动 2026-12-16 19:57:24，pcb_route_poll.js 轮询
+- 完成 2026-12-16 20:14:02 state=completed progress=100（16.6 分钟，elapsedMinutes 16.6）
+- 日志 880 条 / 30 轮迭代；iter29 routabitity 97.826088%，作业结束 result.routabitity=1；
+  PCB Score 982.46
+- 作业结果: traces=717, vias=77, nets_with_copper=45（45/45 全有铜，0 不可达引脚）
+- 随后 save()
+
+[4] DRC 复检 → 12 条 Safe Spacing（根因）
+- rule: copperThickness1oz | Safe Spacing（Track–Via 0.152mm = 5.984 mil）
+- 全部是 U2 (HTSSOP-16, 0,-34) 散热焊盘 pin17 内 4 个热过孔
+  （封装文档 15e37c57e2e98e79 的 VIA e60..e63；板坐标
+   (-19.68,-1318.9)/(19.69,-1318.9)/(-19.68,-1358.27)/(19.69,-1358.27)，d=24 h=12）
+  与 3 条 L2 长竖线的间距（实测边距 0.598 mil）：
+  * X_NFAULT (L2) 8e6df208e1ccf8e5: (-21.67,-1228.58)→(-21.67,-1405.18)
+  * X_DIR    (L2) 31791ac9b92709d5: (15.29,-1517.82)→(15.29,-1211.69)
+  * +12V     (L2) 1d211a3227608264: (36.26,-1268.34)→(36.26,-1516.81)
+       及其上游斜段 f94dac81e9691bff: (131.71,-1172.89)→(36.26,-1268.34)
+- 踩坑: 4 个热过孔不在 pcb_PrimitiveVia.getAll() 里（pcb_PrimitiveVia.get(id) 返回 null），
+  只能从 DRC violations 的 obj2（ae5203840d8ac5b0e60..e63）与封装坐标手算加入避障。
+
+[5] 局部重布规划（2 mil 网格双层 A*）
+- 规则表: Track–Track 0.102mm=4.016 mil → CLR_LINE=4.05
+          Track–Via/Pad 0.152mm=5.984 mil → CLR_PADVIA=6.02
+- 误区: 首版 CLR=8 全局过保守 → X_DIR / +12V 无解；改区分线–线与线–过孔间距后三线有解
+- 最终路径（tmp/reroute_fix.json, valid=True）:
+  * X_NFAULT (L2): (-21.67,-1228.58)→(-44,-1320)→(-42,-1386)→(-21.67,-1405.18)
+  * X_DIR    (L2): (15.29,-1517.82)→(44,-1354)→(44,-1312)→(24,-1288)→(15.29,-1211.69)
+  * +12V 复用既有过孔 a90df55235b6af43 (131.71,-1172.89):
+      L1 (131.71,-1172.89)→(126,-1370)→(112,-1408)
+      via (112,-1408) → L2 (112,-1408)→(112,-1576)
+      via (112,-1576) → L1 (112,-1576)→(64,-1570)
+      via (64,-1570)  → L2 (64,-1570)→(36,-1528)→(36.26,-1516.81)
+      新增 3 个过孔 d=24 h=12 通孔 viaType=0
+- 应用脚本 workflow/js/pcb_reroute_fix.js（幂等）
+  API 踩坑: pcb_PrimitiveVia.create(net, x, y, holeDiameter, diameter, viaType, ...)
+  第4参=孔径、第5参=外径；顺序写反报 Cannot read properties of undefined (reading 'primitiveId')
+- 首批应用: 删 4 段（8e6df208e1ccf8e5, 31791ac9b92709d5, 1d211a3227608264, f94dac81e9691bff）
+  + 建 13 段 + 3 过孔
+- 第二次 DRC 仍 10 条 = 6 spacing + 4 No Connection：
+  * spacing: 新过孔 vs 既有他网线段用了 Track–Track 4.05 而非 Track–Via 6.02
+  * No Connection: 起终点 2.9mil 偏差 + 保存后未关/重开 PCB 标签页，DRC 连通性未刷新
+  → tmp/reroute5.py 修正 CLR_PADVIA 后重规划 +12V
+  → 删 6 段 / 删 3 过孔（01dbe48454f8f5a6, 56e718db35ab72d3, c4e7229d8736dca2）
+     建 6 段 / 建 3 过孔 (112,-1408) 6e75975abc / (112,-1576) 7f4bb6ed98 / (64,-1570) 821e29ee81
+  → tmp/reopen2.js: getSplitScreenTree() 找 data.doctype===3 的 tabId → closeDocument(tabId)（closed=true）
+     → openDocument(23647d4da74b588c) → waitForDocumentReady/activateDocument
+  → pcb_drc.js → total 0, state passed
+
+[6] 双面 GND 覆铜（重新一处）
+- workflow/js/pcb_pour.js（{net:'GND', layers:[1,2], outlinePoints, width:8}）
+- removed=0, created=[d58a416c65d12d2d, b68f9321503539c5], rebuild=853ms, save=true, pours=2
+- 关/重开标签页后 DRC → total 0, state passed
+
+[7] 回读核对（workflow/pcb_verify.py → pcb_layout_report.json / pcb_route_report.json）
+- components: 64 | pads: 239 | pads_with_net: 222 | nets: 45 | mismatches: 0
+- outline_ok=True holes_ok=True keepout_ok=True labels_ok=True
+- route: lines=723 {'1': 573, '2': 150} vias=88 nets_with_copper=45/45 pours=2 | DRC total=0 state=passed
+- status=ROUTED_POURED_DRC_PASSED
+- .eprj3 pinfo: 导线 723 段 / 过孔 88 / 铺铜区域 2 / 未布线 0 / 64 器件 / 243 焊盘含 4 NPTH
+- 未重布前 autoroute-3 作业记录 717/77；最终 723/88（含既有 8 个原封装 GND 过孔与 3 个重布过孔）
+
+[8] 制造文件重新导出（workflow/pcb_export.py → hardware/build/manufacturing/）
+- gerber_lev-orb-base-gerber.zip       1,093,208 B
+- bom_lev-orb-base-bom.xlsx                9,059 B
+- bom_lev-orb-base-bom-csv.csv             4,796 B
+- pnp_lev-orb-base-cpl.csv                26,014 B
+- dxf_lev-orb-base-dxf.dxf             2,924,419 B
+- pdf_lev-orb-base-pdf.pdf             1,360,808 B
+- pinfo_lev-orb-base-info.txt                725 B
+- ipc356_lev-orb-base-ipc356.356a         41,617 B
+- EXPORT OK
+
+[9] 预览与多图
+- workflow/pcb_capture.py --prefix pcb_compact → 7 张 1109×914（full + power/hall/north/south/mcu/io）
+- workflow/pcb_review.py → preview/pcb_layout_review.png 1600×3408（header 超宽 2037→1519 修正）
+- workflow/pcb_floorplan.py → preview/pcb_floorplan.png（v4 文案）
+- workflow/pcb_assembly_plan.py → preview/pcb_assembly_plan.png 1800×1280（v4 文案）
+- 目检: 全板红/蓝双层走线+大面积 GND 覆铜；分区图顺序/文字无溢出
+
+[10] 测试
+- python tests/run_all.py
+  PASS test_01_toolchain.py  PASS test_01_toolchain
+  PASS test_02_project_files.py  PASS test_02_project_files
+  PASS test_03_netlist_contract.py  PASS test_03_netlist_contract
+  PASS test_04_erc_clean.py  PASS test_04_erc_clean
+  PASS test_05_pcb_layout.py  PASS test_05_pcb_layout
+
+  5/5 passed
+
+[11] 仍待人工 / 未完成
+- 投板前人工复核：+12V/+5V/+3V3 当前与信号同为 10 mil（0.254mm），建议在专业版加粗电源/线圈走线并补地过孔缝合；USB-C 差分对目检
+- 立创商城下单 / 嘉立创打样（需本人账号）
+- 演示视频录制与发布（需本人账号，话题 #嘉立创EDA AI生态热身赛）
+- OpenAI 网关配额 2026-12-22 07:11 CST 恢复后补测 docs/03 第 3 家

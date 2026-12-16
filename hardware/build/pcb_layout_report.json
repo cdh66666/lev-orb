@@ -2,10 +2,12 @@
  "project": "lev-orb-base",
  "pcb": "PCB1",
  "pcbUuid": "23647d4da74b588c",
- "schematicUuid": "ca4b2f5ee66af2dc",
+ "generatedBy": "workflow/pcb_verify.py",
+ "checkedAt": "2026-12-16 17:17:32",
  "board": {
   "shape": "circle",
-  "diameter_mm": 160.0,
+  "diameter_mm": 100.0,
+  "radius_mm": 50.0,
   "layers": 2,
   "thickness_mm": 1.6,
   "outline_layer": 11,
@@ -15,25 +17,45 @@
  "editor_verification": {
   "components": 64,
   "total_pads": 239,
+  "pads_with_net": 222,
   "nets_with_pads": 45,
   "components_matching_plan": 64,
   "placement_mismatches": 0,
+  "extra_components": [],
   "outline_primitives": 1,
+  "outline_ok": true,
   "mounting_holes": 4,
+  "mounting_holes_ok": true,
   "keepout_regions": 2,
   "keepout_layers": [
    1,
    2
   ],
   "keepout_rules": [
-   "2,6,5,7"
+   "6,5,7",
+   "6,5,7"
   ],
-  "silk_labels": 18
+  "keepout_ok": true,
+  "silk_labels": 19,
+  "silk_labels_ok": true,
+  "routed": true,
+  "auto_routed": {
+   "lines": 832,
+   "byLayer": {
+    "1": 628,
+    "2": 204
+   },
+   "vias": 105
+  },
+  "copper_pours": 2,
+  "nets_with_copper": 45,
+  "drc_total": 0,
+  "drc_state": "passed"
  },
  "rules": {
-  "mounting_holes": "4 x NPTH dia3.2mm @ R73mm (45/135/225/315 deg)",
-  "antenna_keepout": "U1 antenna end, top+bottom layers, rect x64.5..73.5 y-4.5..16.5 mm, no component/wire/fill/pour",
-  "floorplan": "power left arc | hall cluster center (R23mm) | Y drive north + J3 Y coil | X drive south + J2 X coil | MCU/USB-C/UART/switches east"
+  "mounting_holes": "4 x NPTH dia3.2mm @ R45.5mm (45/135/225/315 deg)",
+  "antenna_keepout": "U1 antenna end, top+bottom layers, rect x24.5..46.0 y9.5..19.0 mm, no wires/fills/pours",
+  "floorplan": "power left arc | hall cluster center (U6/Z origin, U4/X +23mm E, U5/Y +23mm N) | Y drive north + J3 Y coil + J5 LED ring + U9 IR | X drive south + J2 X coil | MCU east (U1 antenna north) + USB-C J4 + UART J6 + SW1-3"
  },
  "local_checks": {
   "component_collisions": 0,
@@ -42,16 +64,18 @@
   "label_overlaps": 0,
   "tests": "tests/test_05_pcb_layout.py PASS"
  },
+ "mismatches": [],
  "previews": [
-  "hardware/build/preview/pcb_layout_review.png",
-  "pcb_layout_full.png",
-  "pcb_layout_power.png",
-  "pcb_layout_hall.png",
-  "pcb_layout_north.png",
-  "pcb_layout_south.png",
-  "pcb_layout_east.png",
-  "pcb_layout_switches.png"
+  "hardware/build/preview/pcb_routed_review.png",
+  "hardware/build/preview/pcb_compact_full.png",
+  "hardware/build/preview/pcb_compact_power.png",
+  "hardware/build/preview/pcb_compact_hall.png",
+  "hardware/build/preview/pcb_compact_north.png",
+  "hardware/build/preview/pcb_compact_south.png",
+  "hardware/build/preview/pcb_compact_mcu.png",
+  "hardware/build/preview/pcb_compact_io.png",
+  "hardware/build/preview/pcb_floorplan.png"
  ],
- "status": "PLACED_UNROUTED",
- "next_step": "After user review: top-layer signal routing, bottom GND pour, power widening, USB-C pair, DRC, then Gerber/BOM/Centroid export"
+ "status": "ROUTED_POURED_DRC_PASSED",
+ "next_step": "Review routed board; generate Gerber/BOM/PnP (done, see pcb_route_report.json); prototype order + bring-up"
 }

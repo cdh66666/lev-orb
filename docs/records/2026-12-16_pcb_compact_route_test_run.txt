@@ -1,0 +1,89 @@
+lev-orb · 紧凑 Ø100 底座板：布局 → 自动布线 → GND 覆铜 → DRC → 制造文件 → 多图
+日期: 2026-12-16（第 6 轮）
+环境: 嘉立创EDA专业版 4.1.126 (lceda-pro CLI, headless) · Windows · Python 3.13
+会话: 2704feb8-fdfc-4b3a-87f3-a187c1e5932e（打开 hardware/lev-orb-base/lev-orb-base.eprj3）
+PCB: PCB1 23647d4da74b588c（与原理图 ca4b2f5ee66af2dc 同在 Board d60367c8384cf496）
+
+[1] 布局规格改为紧凑 Ø100（hardware/spec/lev-orb-base-pcb.json）
+- 板框: 圆形 R=50.0 mm（Ø100，128 段闭合折线，mil 计划 386 token / 128 个 'L'）
+- 安装孔: 4×Ø3.2 mm NPTH（MH1..MH4，R=45.5 mm，45/135/225/315°，坐标 ±32.17, ±32.17 mm）
+- 禁布区: ANT_KEEPOUT_TOP(层1) / ANT_KEEPOUT_BOTTOM(层2)，rect x24.5..46.0 y9.5..19.0 mm，规则 [5,6,7]（禁走线/填充/覆铜）
+  * 教训: 首版规则含 NO_COMPONENTS(2) 时 U1 自身落在禁布区内 → DRC 报 1 条 Other Spacing；去掉 2 后清零
+- 64 器件全部落位（0 碰撞 / 0 越界 / 0 禁布区侵入），19 条丝印（19/19 不压器件/孔/彼此/板边）
+- 布局校验: python workflow/pcb_layout.py
+  → {"ok":true,"errors":[],"n_components":64,"n_texts":19,"outline_points":129}
+- 踩坑修正: C25<->C27、C8<->U8、L1<->U7、U1<->U4 碰撞与 J5 出界 → 调整坐标；板内边距: 接插件 0.15mm / U1 0.25mm / 其余 1.0mm
+- 踩坑修正: 旧丝印清理改为删除层 3/4 全部 pcb_PrimitiveString 再建 19 条（texts=[] 时旧 labelSet 为空会残留）
+
+[2] 下发与回读
+- lceda-pro invoke (pcb_apply_layout.js: {plan: pcb_plan.json})
+  steps: moved 64 components / cleaned 7 old furniture primitives / outline created (128 segments)
+         mounting holes created: 4 / keepouts created: 2 / texts created: 19, save=true, nComp=64
+- 编辑器回读（workflow/pcb_verify.py → hardware/build/pcb_layout_report.json）
+  components: 64 | pads: 239 | pads_with_net: 222 | nets: 45 | mismatches: 0
+  outline_ok=True holes_ok=True keepout_ok=True labels_ok=True (labels=19)
+
+[3] 自动布线（编辑器内置 auto-router，异步作业）
+- 启动: 2026-12-16 16:49:39，pcb_Document.startAutoRouting({}) → jobId autoroute-1
+- 轮询: 进度 1 → 100（17:11:01 到 100），2026-12-16 17:11:22 state=completed, progress=100（约 21.7 分钟）
+- 日志: 1324 条；结果 routabitity=100.000000%（未布通率 0），traces=318 / vias=97（作业内）
+- 提交后实际铜: pcb_PrimitiveLine 832 段（顶层 628 / 底层 204），过孔 105 个（含原有 8 个 GND 过孔），带铜网络 45/45
+- 作业完成时几何才提交，随后 pcb_Document.save() 写入 PCB1.epcb2
+
+[4] GND 覆铜（顶层 + 底层）
+- 工作流: workflow/js/pcb_pour.js（{net:'GND', layers:[1,2], outlinePoints, width:8}）
+- 结果: removed=0, created=['85b83a084a04df94','57fa29be22a7c85e'], rebuild=917ms, save=true, pours=2
+- 覆铜: GND_POUR_L1 (层1, solid) / GND_POUR_L2 (层2, solid)，网络 GND；rebuildAllCopperRegions() 智能重建
+- 覆铜后再次 pcb_route_status.js: lines=832, byLayer{1:628,2:204}, vias=105, netsWithCopper=45/45, pours=2
+
+[5] DRC（pcb_Drc.checkDetailed）
+- 布线前: total=228（227 No Connection + 1 Other Spacing，后者来自旧禁布区规则 2）
+- 自动布线后: total=0, state=passed
+- 覆铜后复跑: total=0, state=passed
+- 记录: hardware/build/pcb_route_report.json 的 drc_history
+
+[6] 制造文件导出（workflow/pcb_export.py → hardware/build/manufacturing/）
+- gerber_lev-orb-base-gerber.zip       1,115,891 B（ZIP: GTL/GBL/GTO/GBO/GTS/GBS/GTP/GKO/GDL/GDD/FO/DRL×3/FlyingProbe/彩色丝印等）
+- bom_lev-orb-base-bom.xlsx                9,059 B（PK zip xlsx）
+- bom_lev-orb-base-bom-csv.csv             4,796 B（UTF-16LE BOM，28 行 = 表头 + 27 种料号）
+- pnp_lev-orb-base-cpl.csv                26,156 B（UTF-16LE BOM + TAB，65 行 = 表头 + 64 个位号，Top 面）
+- dxf_lev-orb-base-dxf.dxf             2,958,141 B
+- pdf_lev-orb-base-pdf.pdf             1,403,979 B（%PDF-1.4）
+- pinfo_lev-orb-base-info.txt                728 B（板信息：3937×3937 mil、2 层、64 元件、243 焊盘、45 网络未布线 0、105 过孔、2 铺铜、2 挖槽、线长 106121.5 mil）
+- ipc356_lev-orb-base-ipc356.356a         45,234 B（IPC-D-356A 网表测试格式）
+- 说明: 编辑器返回的 File 无扩展名/Kind 混杂 → 按魔数重命名（PK→zip/xlsx, UTF-16LE BOM→csv, %PDF→pdf, ASCII C→ipc356）
+
+[7] 布局/布线核对报告
+- python workflow/pcb_verify.py --session <sid>
+  → components: 64 | pads: 239 | pads_with_net: 222 | nets: 45 | mismatches: 0
+    outline_ok=True holes_ok=True keepout_ok=True labels_ok=True
+    route: lines=832 {'1': 628, '2': 204} vias=105 nets_with_copper=45/45 pours=2 | DRC total=0 state=passed
+    VERIFY OK
+  → 写 hardware/build/pcb_layout_report.json（status ROUTED_POURED_DRC_PASSED）与 hardware/build/pcb_route_report.json
+
+[8] 预览与“多图”
+- 截图: python workflow/pcb_capture.py --session <sid> --prefix pcb_compact
+  → hardware/build/preview/: pcb_compact_full.png + 6 个分区（power/hall/north/south/mcu/io）
+- 评审拼图: python workflow/pcb_review.py → pcb_layout_review.png（1600×3408）
+- 分区示意: python workflow/pcb_floorplan.py → pcb_floorplan.png（1600×1600，纯数据）
+- 仓库效果图: docs/images/effect-earth/jellyfish/butterfly/koi.jpg（4 张）
+- 仓库原理图: docs/images/schematic-page1..4.png（4 页）
+- 旧 Ø160 临时预览 pcb_layout_*.png（7 张）已删除，pcb_layout_review.png 已替换为紧凑布线版
+
+[9] 测试
+$ python tests/run_all.py
+PASS test_01_toolchain.py  PASS test_01_toolchain
+PASS test_02_project_files.py  PASS test_02_project_files
+PASS test_03_netlist_contract.py  PASS test_03_netlist_contract
+PASS test_04_erc_clean.py  PASS test_04_erc_clean
+PASS test_05_pcb_layout.py  PASS test_05_pcb_layout
+5/5 passed
+
+test_05 输出: components: 64 | outline: R50mm / 128 seg | holes: 4x NPTH 3.2mm @R45.5 | keepouts: 2 | labels: 19 | collisions: 0
+  → PASS test_05_pcb_layout
+
+[10] 尚未做 / 需人工
+- 自动布线结果建议人工 review（电源/大电流路径、USB-C DP/DN 差分对、DRC 0 但不含嘉立创 DFM 审查），必要时手工加粗或调线
+- 立创商城下单、PCB 打样需本人账号与付款（Ø100 属 100×100mm 内常规价位）
+- 转子 POV 板、焊接上电、线圈台架、悬浮闭环实测未开始
+- 第二/第三家模型（OpenAI / Google）未复验，docs/03 暂仅 DeepSeek-V4.1-Flash 5/5

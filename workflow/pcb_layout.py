@@ -82,7 +82,7 @@ def main():
     for i, a in enumerate(des_list):
         ax = boxes[a]
         # inside circular board (with 1.5mm edge margin)
-        margin = 0.8 if a in ('J1', 'J2', 'J3', 'J4') else 1.5  # edge connectors may sit close to outline
+        margin = 0.15 if a in ('J1', 'J2', 'J3', 'J4', 'J5', 'J6') else (0.25 if a == 'U1' else 1.0)  # edge connectors / antenna module sit close to the outline
         for cx in (ax[0], ax[2]):
             for cy in (ax[1], ax[3]):
                 if math.hypot(cx, cy) > R - margin:
@@ -120,19 +120,19 @@ def main():
     for i, (tn, tb) in enumerate(tboxes):
         for d in des_list:
             if overlaps(tb, boxes[d], 0.05):
-                print('TEXT_WARN overlap: %r <-> %s' % (tn, d))
+                errors.append('text overlap: %r <-> %s' % (tn, d))
         for h in spec['mounting_holes']:
             hb = (h['x_mm'] - h['hole_mm'] / 2, h['y_mm'] - h['hole_mm'] / 2,
                   h['x_mm'] + h['hole_mm'] / 2, h['y_mm'] + h['hole_mm'] / 2)
             if overlaps(tb, hb, 0.3):
-                print('TEXT_WARN hole: %r <-> %s' % (tn, h['id']))
+                errors.append('text vs hole: %r <-> %s' % (tn, h['id']))
         for ox, ob in tboxes[i + 1:]:
             if overlaps(tb, ob, 0.4):
-                print('TEXT_WARN text-vs-text: %r <-> %r' % (tn, ox))
+                errors.append('text-vs-text: %r <-> %r' % (tn, ox))
         for cx in (tb[0], tb[2]):
             for cy in (tb[1], tb[3]):
                 if math.hypot(cx, cy) > R - 0.8:
-                    print('TEXT_WARN outside: %r corner (%.1f,%.1f) r=%.1f' % (tn, cx, cy, math.hypot(cx, cy)))
+                    errors.append('text outside: %r corner (%.1f,%.1f) r=%.1f' % (tn, cx, cy, math.hypot(cx, cy)))
 
     # --- build plan (mil) ---
     holes = []

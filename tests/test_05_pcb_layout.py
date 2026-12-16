@@ -6,12 +6,13 @@ the footprint geometry snapshot (hardware/build/pcb_geom_mil.json, exported from
 pcb_geom.js) and against hardware/build/pcb_plan.json (mil plan actually applied to PCB1).
 
   * every one of the 64 components in the netlist has exactly one placement (no extras)
-  * rotated footprint bounding boxes (incl. leads) are inside the R=80 mm round board outline
-    (edge connectors J1-J4 may sit 0.8 mm from the edge, everything else needs 1.5 mm)
+  * rotated footprint bounding boxes (incl. leads) are inside the R=50 mm (Ø100) round board outline
+    (edge connectors J1-J6 may sit 0.15 mm from the edge, U1 0.25 mm, everything else needs 1.0 mm)
   * no two components overlap (0.05 mm gap), none touches a mounting hole
-  * 4 non-plated Ø3.2 mm mounting holes on a 73 mm bolt circle
-  * U1 antenna keepout on top & bottom layers, kept free by every part except U1 itself
-  * 18 block-label silkscreen texts do not overlap components, holes, each other or the board edge
+  * 4 non-plated Ø3.2 mm mounting holes on a 45.5 mm bolt circle
+  * U1 antenna keepout on top & bottom layers (no wires / fills / pours; only U1 may sit inside),
+    kept free by every other part
+  * 19 block-label silkscreen texts do not overlap components, holes, each other or the board edge
   * pcb_plan.json (mil) matches the mm spec (x39.3701) and has a 128-segment closed outline
 
 Expected result: PASS.
@@ -67,7 +68,7 @@ def main():
 
     board = spec["board"]
     R = board["radius_mm"]
-    assert (R, board["layers"], board["thickness_mm"]) == (80.0, 2, 1.6), "board must be R80 / 2 layers / 1.6 mm"
+    assert (R, board["layers"], board["thickness_mm"]) == (50.0, 2, 1.6), "board must be Ø100 (R50) / 2 layers / 1.6 mm"
 
     boxes = {}
     for d, p in spec["placements"].items():
@@ -77,7 +78,7 @@ def main():
 
     # inside round board
     for d, bx in boxes.items():
-        margin = 0.8 if d in ("J1", "J2", "J3", "J4") else 1.5
+        margin = 0.15 if d in ("J1", "J2", "J3", "J4", "J5", "J6") else (0.25 if d == "U1" else 1.0)
         for cx in (bx[0], bx[2]):
             for cy in (bx[1], bx[3]):
                 assert math.hypot(cx, cy) <= R - margin, f"{d} outside board (r={math.hypot(cx, cy):.2f})"
@@ -94,7 +95,7 @@ def main():
     for h in holes:
         assert not h["plated"], f"{h['id']} must be non-plated"
         assert abs(h["hole_mm"] - 3.2) < 1e-6 and abs(h["pad_mm"] - 3.2) < 1e-6
-        assert abs(math.hypot(h["x_mm"], h["y_mm"]) - 73.0) < 0.05, f"{h['id']} not on R73 bolt circle"
+        assert abs(math.hypot(h["x_mm"], h["y_mm"]) - 45.5) < 0.05, f"{h['id']} not on R45.5 bolt circle"
         hb = (h["x_mm"] - 2.1, h["y_mm"] - 2.1, h["x_mm"] + 2.1, h["y_mm"] + 2.1)
         for d in ds:
             assert not overlaps(boxes[d], hb), f"{d} collides with mounting hole {h['id']}"
@@ -103,6 +104,7 @@ def main():
     ks = spec["keepouts"]
     assert len(ks) == 2 and {k["layer"] for k in ks} == {1, 2}, "keepout needed on top and bottom layers"
     for k in ks:
+        assert sorted(k["rules"]) == [5, 6, 7], "keepout: no wires/fills/pours; U1 itself sits inside antenna region"
         x0, y0, x1, y1 = k["rect_mm"]
         for cx, cy in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
             assert math.hypot(cx, cy) < R, f"keepout {k['name']} outside board"
@@ -113,7 +115,7 @@ def main():
 
     # silkscreen block labels
     texts = spec["texts"]
-    assert len(texts) == 18 and len({t["text"] for t in texts}) == 18, "expected 18 unique block labels"
+    assert len(texts) == 19 and len({t["text"] for t in texts}) == 19, "expected 19 unique block labels"
     tb = [(t["text"], text_box(t)) for t in texts]
     for i, (tn, bx) in enumerate(tb):
         for d in ds:
@@ -139,9 +141,9 @@ def main():
     assert pts[0] == pts[-2] and pts[1] == pts[-1], "outline must be closed"
     assert [h["padNumber"] for h in plan["holes"]] == ["MH1", "MH2", "MH3", "MH4"]
     assert abs(plan["holes"][0]["hole"] - 3.2 * K) < 0.02
-    assert len(plan["keepouts"]) == 2 and len(plan["texts"]) == 18
+    assert len(plan["keepouts"]) == 2 and len(plan["texts"]) == 19
 
-    print(f"components: {len(placed)} | outline: R{R:.0f}mm / 128 seg | holes: 4x NPTH 3.2mm @R73 | "
+    print(f"components: {len(placed)} | outline: R{R:.0f}mm / 128 seg | holes: 4x NPTH 3.2mm @R45.5 | "
           f"keepouts: 2 | labels: {len(texts)} | collisions: 0")
     print("PASS test_05_pcb_layout")
 

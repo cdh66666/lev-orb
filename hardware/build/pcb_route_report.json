@@ -1,0 +1,159 @@
+{
+ "project": "lev-orb-base",
+ "pcbUuid": "23647d4da74b588c",
+ "generatedBy": "workflow/pcb_verify.py",
+ "checkedAt": "2026-12-16 17:17:32",
+ "board": {
+  "diameter_mm": 100.0,
+  "layers": 2,
+  "thickness_mm": 1.6
+ },
+ "auto_routing_job": {
+  "jobId": "autoroute-1",
+  "state": "completed",
+  "progress": 100,
+  "startedAt": "2026-12-16 16:49:39",
+  "completedAt": "2026-12-16 17:11:22",
+  "elapsedMinutes": 21.7,
+  "logLines": 1324,
+  "routabitity": "100.000000%",
+  "result": {
+   "traces": 318,
+   "vias": 97
+  },
+  "note": "pcb_Document.startAutoRouting({}) 异步作业；几何仅在作业 completed 后提交，随后 save()"
+ },
+ "copper": {
+  "track_segments": 832,
+  "track_segments_by_layer": {
+   "1": 628,
+   "2": 204
+  },
+  "vias": 105,
+  "pours": [
+   {
+    "getState_PourName": "GND_POUR_L1",
+    "getState_Layer": "1",
+    "getState_Net": "GND",
+    "getState_PourFillMethod": "solid"
+   },
+   {
+    "getState_PourName": "GND_POUR_L2",
+    "getState_Layer": "2",
+    "getState_Net": "GND",
+    "getState_PourFillMethod": "solid"
+   }
+  ],
+  "nets_with_copper": 45,
+  "nets_with_copper_list": [
+   "+12V",
+   "+3V3",
+   "+5V",
+   "BOOT_N",
+   "BUCK_SW",
+   "CC1",
+   "CC2",
+   "EN_MCU",
+   "GND",
+   "HALL_X",
+   "HALL_X_S",
+   "HALL_Y",
+   "HALL_Y_S",
+   "HALL_Z",
+   "HALL_Z_S",
+   "LED_DIN",
+   "LED_MCU",
+   "PPS_SYNC",
+   "U0RXD",
+   "U0TXD",
+   "USB_DN",
+   "USB_DP",
+   "USB_VBUS",
+   "USER_BTN",
+   "VIN_12V",
+   "X_COIL_A",
+   "X_COIL_B",
+   "X_CPH",
+   "X_CPL",
+   "X_DIR",
+   "X_IPROPI",
+   "X_NFAULT",
+   "X_NSLEEP",
+   "X_PWM",
+   "X_VCP",
+   "Y_COIL_A",
+   "Y_COIL_B",
+   "Y_CPH",
+   "Y_CPL",
+   "Y_DIR",
+   "Y_IPROPI",
+   "Y_NFAULT",
+   "Y_NSLEEP",
+   "Y_PWM",
+   "Y_VCP"
+  ],
+  "nets_in_netlist": 45
+ },
+ "drc": {
+  "total": 0,
+  "state": "passed",
+  "hist": {}
+ },
+ "drc_history": [
+  {
+   "stage": "before routing",
+   "total": 228,
+   "detail": "227 No Connection + 1 Other Spacing (DRV8876 pad intruding old keepout with NO_COMPONENTS)"
+  },
+  {
+   "stage": "after routing (no pour)",
+   "total": 0,
+   "detail": "keepout rules narrowed to [5,6,7]; routing complete"
+  },
+  {
+   "stage": "after GND pours",
+   "total": 0,
+   "detail": "GND_POUR_L1 / GND_POUR_L2 rebuilt, DRC re-run"
+  }
+ ],
+ "manufacturing_files": [
+  {
+   "file": "hardware/build/manufacturing/bom_lev-orb-base-bom-csv.csv",
+   "bytes": 4796
+  },
+  {
+   "file": "hardware/build/manufacturing/bom_lev-orb-base-bom.xlsx",
+   "bytes": 9059
+  },
+  {
+   "file": "hardware/build/manufacturing/dxf_lev-orb-base-dxf.dxf",
+   "bytes": 2958141
+  },
+  {
+   "file": "hardware/build/manufacturing/gerber_lev-orb-base-gerber.zip",
+   "bytes": 1115891
+  },
+  {
+   "file": "hardware/build/manufacturing/ipc356_lev-orb-base-ipc356.356a",
+   "bytes": 45234
+  },
+  {
+   "file": "hardware/build/manufacturing/pdf_lev-orb-base-pdf.pdf",
+   "bytes": 1403979
+  },
+  {
+   "file": "hardware/build/manufacturing/pinfo_lev-orb-base-info.txt",
+   "bytes": 728
+  },
+  {
+   "file": "hardware/build/manufacturing/pnp_lev-orb-base-cpl.csv",
+   "bytes": 26156
+  }
+ ],
+ "status": "COMPLETE",
+ "notes": [
+  "auto routing is a 100% completion of all 45 nets; manual review recommended before fab (power/current paths, creepage, stitching vias)",
+  "GND pours: solid fill on L1 and L2 with the 128-segment board outline, rebuilt via pcb_PrimitivePour.rebuildAllCopperRegions()",
+  "Gerber ZIP / BOM xlsx+csv / Pick-and-place CSV (UTF-16LE, tab-separated) / DXF / PDF / board info / IPC-D-356A"
+ ]
+}

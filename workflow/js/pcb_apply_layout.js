@@ -59,14 +59,15 @@ for (const rg of oldRegions) {
   await eda.pcb_PrimitiveRegion.delete(rg.getState_PrimitiveId());
   removed++;
 }
-const labelSet = new Set(plan.texts.map(t => t.text));
 for (const pd of (await eda.pcb_PrimitivePad.getAll() || [])) {
   const pn = pd.getState_PadNumber() || '';
   if (pn.indexOf(plan.holePrefix) === 0) { await eda.pcb_PrimitivePad.delete(pd.getState_PrimitiveId()); removed++; }
 }
+// All free strings on silk layers are our block labels (library designator silk lives inside footprints),
+// so remove all of them before recreating the planned set (works even when plan.texts is empty).
 for (const st of (await eda.pcb_PrimitiveString.getAll() || [])) {
   const ly = st.getState_Layer();
-  if ((ly === 3 || ly === 4) && labelSet.has(st.getState_Text())) { await eda.pcb_PrimitiveString.delete(st.getState_PrimitiveId()); removed++; }
+  if (ly === 3 || ly === 4) { await eda.pcb_PrimitiveString.delete(st.getState_PrimitiveId()); removed++; }
 }
 out.steps.push('cleaned ' + removed + ' old furniture primitives');
 

@@ -1,0 +1,41 @@
+模型运行记录 — 厂商 #2：Google Gemini（经 Google Antigravity CLI）
+================================================================
+运行日期 : 2026-12-16 17:25 ~ 17:26 (GMT+8)
+作品版本 : lev-orb @ cd01806（相对测试相关代码版本 71a0345 仅文档差异）
+模型     : Gemini 4 Neon（High / 高推理档位，--model gemini-4-neon-high）
+宿主/Agent: Google Antigravity CLI (agy) 1.5.25，--print 非交互模式，权限跳过自动执行
+运行目录 : C:\Users\admin\WorkBuddy\2026-12-15-12-24-42\lev-orb
+运行命令 : python tests/run_all.py
+退出码   : 0
+结论     : 5/5 passed
+
+----- 实测终端输出（原样） -----
+PASS test_01_toolchain.py  PASS test_01_toolchain
+PASS test_02_project_files.py  PASS test_02_project_files
+PASS test_03_netlist_contract.py  PASS test_03_netlist_contract
+PASS test_04_erc_clean.py  PASS test_04_erc_clean
+PASS test_05_pcb_layout.py  PASS test_05_pcb_layout
+
+5/5 passed
+
+----- Agent 回报（原样） -----
+已完成独立验收测试（未修改任何源码或文档，测试产物保持原样）：
+1. 实际使用的模型名称与版本：Gemini 4 Neon（高推理档位）
+2. 执行的命令与完整终端输出：
+   python tests/run_all.py
+   PASS test_01_toolchain.py  PASS test_01_toolchain
+   PASS test_02_project_files.py  PASS test_02_project_files
+   PASS test_03_netlist_contract.py  PASS test_03_netlist_contract
+   PASS test_04_erc_clean.py  PASS test_04_erc_clean
+   PASS test_05_pcb_layout.py  PASS test_05_pcb_layout
+   5/5 passed
+3. 是否 5/5 通过：是，5/5 全部通过。
+
+----- 旁证 -----
+- 测试运行后 hardware/build/erc_report.json 的 mtime 更新为 2026-12-16 17:26（test_04 实际执行）。
+- git status：运行前后无源码/构建产物内容变化（仅工作区外的记录文档改动）。
+
+----- 同期 OpenAI（Codex CLI）尝试记录，未计入 -----
+2026-12-16 17:25 尝试用 OpenAI Codex CLI 0.177.1（默认模型 codex/gpt-6.3-astra）
+执行同一测试，因本机网关配额用尽失败（usage limit: $700.33 / $700.00，
+2026-12-22 07:11 CST 重置），未取得实测结果，按规则不计入厂商数。

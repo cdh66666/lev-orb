@@ -4,3 +4,4 @@ hardware/build/.args.json
 __pycache__/
 *.jpg
 !assets/*.jpg
+!docs/images/*.jpg

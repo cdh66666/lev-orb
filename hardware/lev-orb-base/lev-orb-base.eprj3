@@ -26,51 +26,51 @@
       }
     },
     "schematics": {
-      "474f7acdfc8a7247": {
-        "uuid": "474f7acdfc8a7247",
+      "ca4b2f5ee66af2dc": {
+        "uuid": "ca4b2f5ee66af2dc",
         "name": "底座原理图",
         "board": "",
         "source": "",
-        "version": "1797332747584",
-        "updateTime": 1797332747584
+        "version": "1797395552937",
+        "updateTime": 1797395552937
       }
     },
     "sheets": {
-      "78036963e0722fad": {
-        "uuid": "78036963e0722fad",
+      "7d2d761c5dd85b2b": {
+        "uuid": "7d2d761c5dd85b2b",
         "title": "01-电源与接口",
-        "schematic_uuid": "474f7acdfc8a7247",
+        "schematic_uuid": "ca4b2f5ee66af2dc",
         "zIndex": 1,
         "source": "",
-        "version": "1797332608141",
-        "updateTime": 1797332608141
+        "version": "1797395399635",
+        "updateTime": 1797395399635
       },
-      "2c90a2fd3cd486ed": {
-        "uuid": "2c90a2fd3cd486ed",
+      "4f06a7a08e59c604": {
+        "uuid": "4f06a7a08e59c604",
         "title": "02-主控MCU",
-        "schematic_uuid": "474f7acdfc8a7247",
+        "schematic_uuid": "ca4b2f5ee66af2dc",
         "zIndex": 2,
         "source": "",
-        "version": "1797332652985",
-        "updateTime": 1797332652985
+        "version": "1797395447465",
+        "updateTime": 1797395447465
       },
-      "f0cc9562ca4a82ad": {
-        "uuid": "f0cc9562ca4a82ad",
+      "f3c3001915aef202": {
+        "uuid": "f3c3001915aef202",
         "title": "03-线圈驱动",
-        "schematic_uuid": "474f7acdfc8a7247",
+        "schematic_uuid": "ca4b2f5ee66af2dc",
         "zIndex": 3,
         "source": "",
-        "version": "1797332709327",
-        "updateTime": 1797332709327
+        "version": "1797395511940",
+        "updateTime": 1797395511940
       },
-      "7349c19a927e037b": {
-        "uuid": "7349c19a927e037b",
+      "c25cd9deeb8b8040": {
+        "uuid": "c25cd9deeb8b8040",
         "title": "04-霍尔传感",
-        "schematic_uuid": "474f7acdfc8a7247",
+        "schematic_uuid": "ca4b2f5ee66af2dc",
         "zIndex": 4,
         "source": "",
-        "version": "1797332747584",
-        "updateTime": 1797332747584
+        "version": "1797395552937",
+        "updateTime": 1797395552937
       }
     },
     "pcbs": {

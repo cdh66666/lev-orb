@@ -176,9 +176,13 @@ def cmd_build():
             raise WorkflowError(f"page {page['name']}: layout places {sorted(got)} but spec wants {sorted(want)}")
 
         for d, x, y, rot in lay.places:
-            dev = next(p["dev"] for p in spec["parts"] if p["d"] == d)
-            r = invoke("place_one.js", {"schUuid": sch_uuid, "pageUuid": page["uuid"],
-                                        "designator": d, "device": dev, "x": x, "y": y, "rotation": rot})
+            part = next(p for p in spec["parts"] if p["d"] == d)
+            dev = part["dev"]
+            pargs = {"schUuid": sch_uuid, "pageUuid": page["uuid"],
+                     "designator": d, "device": dev, "x": x, "y": y, "rotation": rot}
+            if part.get("props"):
+                pargs["properties"] = part["props"]   # e.g. Name formula that matches the library device
+            r = invoke("place_one.js", pargs)
             pg = invoke("pins_one.js", {"schUuid": sch_uuid, "pageUuid": page["uuid"],
                                         "primitiveId": r["id"]})
             if not isinstance(pg, list):

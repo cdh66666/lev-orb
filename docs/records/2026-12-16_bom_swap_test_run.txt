@@ -1,0 +1,27 @@
+lev-orb 换料（立创商城现货/封装/3D 核验 + 17 种料号替换）后验收记录（2026-12-16）
+============================================================
+[换料范围] 17 种料号 / 21 个位号: J1 C1 C3 C4 C6 C13 C14 U7 J2 J3 J5 J6 SW1 SW2 SW3 R4 L1
+  核验表: docs/06-器件选型与立创商城库存核验.md
+  库几何: 27/27 种料号有 footprint; 27/27 种有 model3D; 64/64 位号有效
+  国内现货(核验日): 27/27 种 >0 且非预售; 最少 L1=C7461742(148), U7=C116713(2205), DRV5055=C3715873(2560)
+
+[build] python workflow/levorb.py build
+components=64, wires=150, gnd=59, pwr=23, labels=69, ncs=17, attrs=64
+netlist_len=201433, netlist_consistent=true, mismatches=0
+per-page: 01-电源与接口(w=41,gnd=20,pwr=7,lab=15,nc=2,attr=20); 02-主控MCU(w=45,gnd=14,pwr=7,lab=24,nc=15,attr=14); 03-线圈驱动(w=46,gnd=16,pwr=6,lab=24,nc=0,attr=18); 04-霍尔传感(w=18,gnd=9,pwr=3,lab=6,nc=0,attr=12)
+
+[erc] python workflow/levorb.py erc
+{"consistent": true, "count": 0}
+  (换料首建时因新 L1 的 Name 属性公式不匹配出现 1 条 warn/ATTRMATCHCODE; 经 add.properties 传入 Name='={Value}' 后为 0)
+
+[tests] python tests/run_all.py
+PASS test_01_toolchain.py  PASS test_01_toolchain
+PASS test_02_project_files.py  PASS test_02_project_files
+PASS test_03_netlist_contract.py  PASS test_03_netlist_contract
+PASS test_04_erc_clean.py  PASS test_04_erc_clean
+
+4/4 passed
+
+[preview] python workflow/levorb.py preview
+page1.png(181768 bytes) page2.png(191748 bytes) page3.png(162615 bytes) page4.png(138755 bytes)
+  目检: page1 B 区新 L1 符号与走线正常; 其余 3 页未受换料影响

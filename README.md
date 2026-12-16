@@ -6,7 +6,7 @@
 >
 > 这是 **lev-orb「浮光球」**——磁悬浮 + 自转 + POV 体积成像球——B 方案里的**底座控制板**（电源 / 双轴线圈驱动 / 主控 / 灯环接口 / 红外同步）。效果图见 `assets/`。
 
-**当前状态（2026-12-15）**：原理图阶段已完成并可一键复现（64 器件 · 235 脚 · 46 网络 · 4 页 · ERC 0 违规 · 4/4 测试通过）；**PCB 布局布线、制造文件、转子板、打样实测尚未开始**。逐项状态见 [`docs/02-验收表.md`](docs/02-验收表.md)。
+**当前状态（2026-12-16）**：原理图阶段已完成并可一键复现（64 器件 · 231 脚 · 46 网络 · 4 页 · ERC 0 违规 · 4/4 测试通过）；**27 种料号（64 位号）全部为立创商城核验日在售现货、带封装与库内 3D 模型**（见 [`docs/06-器件选型与立创商城库存核验.md`](docs/06-器件选型与立创商城库存核验.md)）；**PCB 布局布线、制造文件、转子板、打样实测尚未开始**。逐项状态见 [`docs/02-验收表.md`](docs/02-验收表.md)。
 
 ## 这个仓库有什么
 
@@ -20,7 +20,8 @@ lev-orb/
 │  ├─ 03-模型运行记录.md          模型厂商 / 版本 / 命令 / 实测输出
 │  ├─ 04-开发记录.md              按时间顺序的真实开发日志
 │  ├─ 05-演示视频脚本.md          分镜与录制要点
-│  └─ records/2026-12-15_test_run.txt、2026-12-15_schematic_redraw_test_run.txt
+│  ├─ 06-器件选型与立创商城库存核验.md  27 种料号 / 64 位号：立创编号、现货、成交、封装、3D、换料清单
+│  └─ records/2026-12-15_test_run.txt、2026-12-15_schematic_redraw_test_run.txt、2026-12-16_bom_swap_test_run.txt
 ├─ hardware/
 │  ├─ spec/lev-orb-base.json      ★ 唯一设计输入：64 器件 + 逐脚网络表 + NC 表
 │  ├─ lev-orb-base/               ★ 嘉立创EDA原生工程（.eprj3 文件夹工程，4 页原理图）
@@ -31,7 +32,7 @@ lev-orb/
 └─ tests/
    ├─ test_01_toolchain.py        工具链门禁
    ├─ test_02_project_files.py    工程文件与器件数
-   ├─ test_03_netlist_contract.py 235 脚网表契约
+   ├─ test_03_netlist_contract.py 231 脚网表契约
    ├─ test_04_erc_clean.py        ERC 清零（集成测试）
    └─ run_all.py                  一键全跑
 ```
@@ -61,7 +62,7 @@ lev-orb/
 | 命令 | 作用 | 预期输出（本次实测） |
 |---|---|---|
 | `python workflow/levorb.py setup` | 重置原理图并按 spec 建 4 个命名图页 | 返回 `schName=底座原理图`，4 页：01-电源与接口 / 02-主控MCU / 03-线圈驱动 / 04-霍尔传感 |
-| `python workflow/levorb.py build` | **主流程**：查库 → 按 `layout.py` 分块放置 64 件 → 块内直连走线 / 电源符号 / 跨块网络标签 → 21 个 NC 标记 → 导出网表 | `components=64, wires=150, gnd=59, pwr=23, labels=69, nc=21, attrs=64, netlist_len=195800, netlist_consistent=true, mismatches=0`（约 3–4 分钟） |
+| `python workflow/levorb.py build` | **主流程**：查库 → 按 `layout.py` 分块放置 64 件 → 块内直连走线 / 电源符号 / 跨块网络标签 → 17 个 NC 标记 → 导出网表 | `components=64, wires=150, gnd=59, pwr=23, labels=69, nc=17, attrs=64, netlist_len=201433, netlist_consistent=true, mismatches=0`（约 3–4 分钟） |
 | `python workflow/levorb.py erc` | 跑原理图 ERC（strict，error 与 warn 都算） | `count=0`，写入 `hardware/build/erc_report.json` |
 | `python workflow/levorb.py preview` | 导出 4 页 PNG 到 `hardware/build/preview/` | `page1.png … page4.png` 生成 |
 | `python tests/run_all.py` | 跑全部 4 个测试 | `4/4 passed` |
@@ -75,7 +76,7 @@ lev-orb/
 |---|---|---|---|
 | `test_01_toolchain.py` | 客户端存在且版本 ≥4.1.70；`mode query` 合法 | `python tests/test_01_toolchain.py` | 打印客户端版本与运行模式，`PASS test_01_toolchain` |
 | `test_02_project_files.py` | `.eprj3` 文件夹工程存在、4 页非空 `.esch2`、网表 64 个唯一位号且与 spec 一致 | `python tests/test_02_project_files.py` | `components: 64 \| unique designators OK`，`PASS` |
-| `test_03_netlist_contract.py` | 235 个引脚逐脚等于 spec 网络（大小写不敏感）；21 个 NC 脚确实悬空；关键链路抽样（PWM/DIR、IPROPI、CPH/CPL、霍尔 RC、灯环、USB、CC、电源轨成员数） | `python tests/test_03_netlist_contract.py` | `pins checked: 235`、`nets: 46 \| spot checks OK`，`PASS` |
+| `test_03_netlist_contract.py` | 231 个引脚逐脚等于 spec 网络（大小写不敏感）；17 个 NC 脚确实悬空；关键链路抽样（PWM/DIR、IPROPI、CPH/CPL、霍尔 RC、灯环、USB、CC、电源轨成员数） | `python tests/test_03_netlist_contract.py` | `pins checked: 231`、`nets: 46 \| spot checks OK`，`PASS` |
 | `test_04_erc_clean.py` | 通过工作流跑 ERC 并核对 `erc_report.json` 的 `count==0`（需本机客户端，属集成测试） | `python tests/test_04_erc_clean.py` | `ERC violations: 0 \| consistent: True`，`PASS` |
 
 ## 工作流是怎么工作的
@@ -93,16 +94,18 @@ lev-orb/
 
 ## 设计要点（详见 docs/01）
 
-- **电源**：DC-005 12V → D1 B340A 防反接 → `+12V`；LM2596S-5.0 → `+5V`（灯环/TSOP）；AMS1117-3.3 → `+3V3`；USB-C VBUS 经 D3 并入 `+5V`。
-- **双轴线圈驱动**：2× DRV8876PWPR，PMODE=GND（PH/EN 模式：EN/IN1=PWM、PH/IN2=DIR），IMODE=GND（固定关断时间恒流斩波），VREF=3V3，RIPROPI=300Ω → **I_TRIP=2.42A**，采样 1.365 V/A 进 ADC。
-- **主控**：ESP32-S3-WROOM-1-N16R8；所有 ADC 信号在 ADC1（IO1/IO2 电流，IO3/IO8/IO9 三轴霍尔），避开 ADC2 与 Wi-Fi 冲突；IO35–37（八线 PSRAM）等 15 个脚打 NC。
-- **同步与交互**：TSOP38238 → IO14（PPS_SYNC）；IO21 经 330Ω 驱动灯环座；RESET/BOOT/USER 三键（TS-1187A 按内部 1-2/3-4 常通组接法）。
+- **电源**：DC-005-A200 12V → D1 B340A 防反接 → `+12V`；LM2596S-5.0/NOPB + L1 100uH（CXP1250-101M-HG(100UH)，3.2A/饱和 4.5A）→ `+5V`（灯环/TSOP）；AMS1117-3.3 → `+3V3`；USB-C（TYPE-C-31-M-12）VBUS 经 D3 并入 `+5V`。
+- **双轴线圈驱动**：2× DRV8876PWPR，PMODE=GND（PH/EN 模式：EN/IN1=PWM、PH/IN2=DIR），IMODE=GND（固定关断时间恒流斩波），VREF=3V3，RIPROPI=300Ω → **I_TRIP=2.42A**，采样 1.365 V/A 进 ADC；线圈端子 J2/J3 = KF301-5.0-2P。
+- **主控**：ESP32-S3-WROOM-1-N16R8；所有 ADC 信号在 ADC1（IO1/IO2 电流，IO3/IO8/IO9 三轴霍尔），避开 ADC2 与 Wi-Fi 冲突；IO35–37（八线 PSRAM）等 15 个脚打 NC，再加 USB-C J4 的 SBU1/SBU2 共 **17 个 NC**。
+- **同步与交互**：TSOP38238 → IO14（PPS_SYNC）；IO21 经 330Ω（R4）驱动灯环座 J5（HX-XH2.54-3PZZ）；RESET/BOOT/USER 三键 SW1–SW3（TS-1187A-B-F-B，按内部 1-2/3-4 常通组接法）；调试座 J6（HX-XH2.54-4PZZ）。
+- **器件可得性**：27 种料号 / 64 位号全部核验立创商城国内现货、带封装与 3D 模型，明细见 [`docs/06`](docs/06-器件选型与立创商城库存核验.md)。
 
 ## 限制（如实说明）
 
 - **只做了原理图**：PCB 布局布线、覆铜、PCB DRC、Gerber/BOM/坐标文件、转子 POV 板、打样与悬浮实测均未开始。
 - 无头 CLI 下 `sch_ManufactureData.getBomFile` 抛内部错误（`reading 'uuid'`），本仓库暂未产出 BOM 文件；网表里带 LCSC 料号可用于汇总。
-- `+5V` 输出电容 C4 为 220uF/10V（建议后续换 16V/25V）；USB VBUS 经二极管直接并入 5V（量产建议换理想二极管）。
+- `+5V` 输出电容 C4 已换为 220uF/16V（ERA16V220M6X11）；USB VBUS 经二极管 D3 直接并入 5V（量产建议换理想二极管/负载开关）。
+- L1 新料 `CXP1250-101M-HG(100UH)`（C7461742）核验日国内现货 148 只、成交少但非预售（打样足够，批量需留意补货）；DRV5055Z3QDBZT（C3715873）成交数未公开，国内页现货 2,560。
 - 原理图为人类工程师风格（分块框+标题、块内实线直连、电源符号、仅跨块/跨页用网络标签），4 页 PNG 见 `hardware/build/preview/`；网表逐脚与连通性可精确核对。
 
 ## 文档索引

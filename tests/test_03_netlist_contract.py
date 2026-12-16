@@ -2,9 +2,9 @@
 """Test 03 - netlist contract: every pin of every part carries the net required by the design spec.
 
 Checks:
-  * all 64 parts / 235 pins exist in build/netlist_jlceda.json
+  * all 64 parts / 231 pins exist in build/netlist_jlceda.json
   * each pin's net equals the spec net (net names are case-insensitive in the editor)
-  * the 21 pins listed under "nc" stay unconnected
+  * the 17 pins listed under "nc" stay unconnected
   * key connectivity spot checks (MCU <-> driver <-> coil, current sense, hall filter, power rails)
 
 Expected result: PASS.
@@ -65,7 +65,7 @@ def main():
     assert not nc_connected, f"NC pins carrying a net: {nc_connected}"
 
     nc_pins = sum(1 for d, pins in comps.items() for n in pins.values() if not n)
-    assert nc_pins == 21, f"expected 21 NC pins (15 MCU unused IO + 2 Type-C SBU + 4 socket shell), got {nc_pins}"
+    assert nc_pins == 17, f"expected 17 NC pins (15 MCU unused IO + 2 Type-C SBU), got {nc_pins}"
 
     nets = net_members(comps)
     # MCU -> driver control lines

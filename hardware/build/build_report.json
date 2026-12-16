@@ -8,7 +8,7 @@
    "labels": 15,
    "texts": 10,
    "rects": 5,
-   "ncs": 4,
+   "ncs": 2,
    "attrs": 20,
    "errors": [],
    "persist": "ok"
@@ -20,7 +20,7 @@
    "labels": 24,
    "texts": 14,
    "rects": 5,
-   "ncs": 17,
+   "ncs": 15,
    "attrs": 14,
    "errors": [],
    "persist": "ok"
@@ -50,7 +50,7 @@
    "persist": "ok"
   }
  },
- "netlist_len": 195800,
+ "netlist_len": 201433,
  "netlist_consistent": true,
  "mismatches": 0
 }

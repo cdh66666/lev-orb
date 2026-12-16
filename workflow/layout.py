@@ -102,9 +102,9 @@ def place_p0(b):
     # A. 12V input / reverse protection / input caps
     b.put("J1", 100, 700, 0)
     b.put("D1", 215, 710, 180)
-    b.put("C1", 285, 690, 270)
+    b.put("C1", 285, 690, 0)      # new cap symbol is vertical at rot 0 (pin1 top)
     b.put("C2", 330, 690, 270)
-    b.put("C3", 375, 690, 180)
+    b.put("C3", 395, 690, 270)    # C15850 cap symbol is horizontal at rot 0 -> rot 270 = vertical pin1 top
     # B. 12V -> 5V buck (LM2596S-5.0)
     b.put("U7", 770, 680, 0)
     b.put("D2", 665, 670, 270)
@@ -114,7 +114,7 @@ def place_p0(b):
     b.put("C8", 478, 670, 270)
     # C. 5V -> 3.3V (AMS1117-3.3)
     b.put("U8", 960, 690, 0)
-    b.put("C6", 1045, 670, 180)
+    b.put("C6", 1045, 670, 270)   # same C15850 symbol -> rot 270 vertical, pin1 top at y=690
     b.put("C7", 1085, 670, 270)
     # D. USB-C power sink (rotated 180 so signals fan out into open space on the right)
     b.put("J4", 360, 460, 180)
@@ -150,8 +150,8 @@ def wire_p0(b):
         b.G(p[0], 652, 0)
 
     # ---------------- B: buck ----------------
-    b.R(444, 590, 388, 162)
-    b.T("B · 12V→5V 降压（LM2596S-5.0 · 3A）", 452, 758)
+    b.R(444, 590, 398, 162)
+    b.T("B · 12V→5V 降压（LM2596S-5.0/NOPB · 3A）", 452, 758)
     u7 = {n: b.P("U7", str(n)) for n in range(1, 7)}
     # VIN(1) <- +12V flag
     b.W(u7[1], (u7[1][0] - 14, u7[1][1]), (u7[1][0] - 14, u7[1][1] + 16), net="+12V")
@@ -189,12 +189,12 @@ def wire_p0(b):
     # GND(1) -> GND flag above
     b.W(u8[1], (u8[1][0] - 10, u8[1][1]), (u8[1][0] - 10, u8[1][1] + 18), net="GND")
     b.G(u8[1][0] - 10, u8[1][1] + 18, 180)
-    # VIN(3) <- +5V flag pointing left (keeps the glyph off the wire run)
-    b.W(u8[3], (885, u8[3][1]), net="+5V")
-    b.PW("+5V", 885, u8[3][1], 90)
-    # VOUT(2) tied to VOUT(4) by a loop under the body
-    b.W(u8[2], (878, 690), (878, 640), (1028, 640), (1028, 690), u8[4], net="+3V3")
-    b.L("+3V3", 950, 640)
+    # VIN(3) <- +5V flag hanging down in the corridor between the VOUT loop and the body
+    b.W(u8[3], (890, u8[3][1]), (890, 662), net="+5V")
+    b.PW("+5V", 890, 662, 180)
+    # VOUT(2) tied to VOUT(4) by a loop under the body (left leg at x=868 clears the flag)
+    b.W(u8[2], (868, 690), (868, 630), (1028, 630), (1028, 690), u8[4], net="+3V3")
+    b.L("+3V3", 950, 630)
     # +3V3 rail through C6.1 / C7.1 -> +3V3 flag
     b.W(u8[4], b.P("C6", "1"), b.P("C7", "1"), (1104, 690), (1104, 714), net="+3V3")
     b.PW("+3V3", 1104, 714, 0)
@@ -255,7 +255,6 @@ def wire_p0(b):
     _stub_label(b, j6("3")[0], j6("3")[1], -33, 0, "U0RXD")
     b.W(j6("4"), (868, j6("4")[1]), (868, 408), net="GND")
     b.G(868, 408, 0)
-    b.NC("J6", "5"); b.NC("J6", "6")
 
     # ---------------- notes ----------------
     b.T("设计说明", 820, 366)
@@ -365,7 +364,7 @@ def wire_p1(b):
     r3a, r3b = b.P("R3", "1"), b.P("R3", "2")
     sw3 = lambda n: b.P("SW3", n)
     b.W(u1(21), (u1(21)[0], 374), (300, 374), (300, r3b[1]), r3b, sw3("2"), sw3("1"), net="USER_BTN")
-    b.L("USER_BTN", 360, 374)
+    b.L("USER_BTN", 305, 374)
     b.W(r3a, (r3a[0], r3a[1] + 20), net="+3V3")
     b.PW("+3V3", r3a[0], r3a[1] + 20, 0)
     b.W(sw3("3"), (sw3("3")[0], sw3("3")[1] - 16), net="GND")
@@ -394,7 +393,6 @@ def wire_p1(b):
     # J5.3 GND
     b.W(b.P("J5", "3"), (838, b.P("J5", "3")[1]), (838, 428), net="GND")
     b.G(838, 428, 0)
-    b.NC("J5", "4"); b.NC("J5", "5")
 
     # ---------------- 3V3 decoupling ----------------
     for d in ("C25", "C26"):
@@ -446,7 +444,7 @@ def place_p2(b):
         b.put(c["U"], ux, uy, 0)
         b.put(c["C9"], ux + 105, uy + 10, 90)      # charge-pump flying cap (pin1 bottom)
         b.put(c["C11"], ux + 90, uy - 60, 270)     # VCP reservoir (pin1 top, pin2 bottom on VM rail)
-        b.put(c["C13"], ux + 120, uy - 100, 180)   # VM bulk 10uF (0805 symbol: rot180 -> pin1 top)
+        b.put(c["C13"], ux + 120, uy - 100, 270)   # VM bulk 10uF (C15850 symbol: rot270 -> pin1 top at uy-80)
         b.put(c["C15"], ux + 155, uy - 100, 270)   # VM 100nF (35 units right of C13 so the designators clear)
         b.put(c["R7"], ux - 90, uy - 70, 270)      # IPROPI 300R -> GND (top pin at uy-50)
         b.put(c["R9"], ux - 140, uy - 70, 270)     # nFAULT 10k pull-up

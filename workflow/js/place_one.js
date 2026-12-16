@@ -26,6 +26,7 @@ const res = await eda.sch_SourcePrimitiveComponent.add({
   y: A.y,
   designator: A.designator,
   rotation: A.rotation || 0,
+  properties: A.properties || undefined,
 });
 if (!res.ok) return { err: JSON.stringify(res.error) };
 return { id: res.value.primitiveId, designator: res.value.designator, device: dev.name, sid: dev.supplierId };

@@ -41,7 +41,7 @@ def net_members(comps):
 
 def main():
     spec, comps = load()
-    assert len(comps) == 64, f"expected 64 components, got {len(comps)}"
+    assert len(comps) == len(spec["parts"]) >= 64, f"expected {len(spec['parts'])} components, got {len(comps)}"
 
     total_pins = 0
     mismatches = []
@@ -99,14 +99,16 @@ def main():
     assert "J5.1" in nets["+5V"] and "J5.3" in nets["GND"]
     # sync receiver
     assert sorted(nets["PPS_SYNC"]) == ["U1.22", "U9.1"]
+    assert "U9.3" in nets["+3V3"] and "C23.1" in nets["+3V3"], "U9 IR receiver must be powered from +3V3 (not +5V)"
+    assert "D4.2" in nets["+5V"] and "D4.1" in nets["+12V"], "D4 must guard LM2596S against USB +5V backfeed"
     # USB
     assert sorted(nets["USB_DP"]) == ["J4.A6", "J4.B6", "U1.14"]
     assert sorted(nets["USB_DN"]) == ["J4.A7", "J4.B7", "U1.13"]
     assert sorted(nets["CC1"]) == ["J4.A5", "R5.1"] and sorted(nets["CC2"]) == ["J4.B5", "R6.1"]
-    # power rails
-    assert len(nets["+12V"]) == 13, f"+12V members: {sorted(nets['+12V'])}"
-    assert len(nets["+5V"]) == 10, f"+5V members: {sorted(nets['+5V'])}"
-    assert len(nets["+3V3"]) == 21, f"+3V3 members: {sorted(nets['+3V3'])}"
+    # power rails (v2: +D4 across LM2596S, U9/C23 moved from +5V to +3V3)
+    assert len(nets["+12V"]) == 14, f"+12V members: {sorted(nets['+12V'])}"
+    assert len(nets["+5V"]) == 9, f"+5V members: {sorted(nets['+5V'])}"
+    assert len(nets["+3V3"]) == 23, f"+3V3 members: {sorted(nets['+3V3'])}"
     assert len(nets["GND"]) == 67, f"GND members: {len(nets['GND'])}"
     assert sorted(nets["BUCK_SW"]) == ["D2.1", "L1.1", "U7.2"], nets["BUCK_SW"]
     assert sorted(nets["VIN_12V"]) == ["D1.2", "J1.1"], nets["VIN_12V"]

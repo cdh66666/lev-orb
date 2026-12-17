@@ -107,6 +107,7 @@ def place_p0(b):
     b.put("C3", 395, 690, 270)    # C15850 cap symbol is horizontal at rot 0 -> rot 270 = vertical pin1 top
     # B. 12V -> 5V buck (LM2596S-5.0)
     b.put("U7", 770, 680, 0)
+    b.put("D4", 770, 745, 180)
     b.put("D2", 665, 670, 270)
     b.put("L1", 620, 690, 180)
     b.put("C4", 562, 670, 270)
@@ -181,6 +182,12 @@ def wire_p0(b):
     # GND(6) -> GND
     b.W(u7[6], (u7[6][0] + 17, u7[6][1]), (u7[6][0] + 17, u7[6][1] - 16), net="GND")
     b.G(u7[6][0] + 17, u7[6][1] - 16, 0)
+    # D4: reverse-protection across LM2596S (pin2 A = +5V, pin1 K = +12V)
+    d4_1, d4_2 = b.P("D4", "1"), b.P("D4", "2")
+    b.W(d4_2, (d4_2[0] - 15, d4_2[1]), net="+5V")
+    b.PW("+5V", d4_2[0] - 15, d4_2[1], 0)
+    b.W(d4_1, (d4_1[0] + 15, d4_1[1]), net="+12V")
+    b.PW("+12V", d4_1[0] + 15, d4_1[1], 0)
 
     # ---------------- C: 3.3V LDO ----------------
     b.R(852, 600, 266, 152)
@@ -410,9 +417,9 @@ def wire_p1(b):
     # pin2 GND -> flag pointing left
     b.W(u9("2"), (862, u9("2")[1]), net="GND")
     b.G(862, u9("2")[1], 270)
-    # pin3 +5V -> left, then into C23.1 (top pin); +5V flag stands on the bend
-    b.W(u9("3"), (846, u9("3")[1]), (846, b.P("C23", "1")[1]), (830, b.P("C23", "1")[1]), b.P("C23", "1"), net="+5V")
-    b.PW("+5V", 830, b.P("C23", "1")[1], 0)
+    # pin3 +3V3 -> left, then into C23.1 (top pin); +3V3 flag stands on the bend
+    b.W(u9("3"), (846, u9("3")[1]), (846, b.P("C23", "1")[1]), (830, b.P("C23", "1")[1]), b.P("C23", "1"), net="+3V3")
+    b.PW("+3V3", 830, b.P("C23", "1")[1], 0)
     # C23.2 (bottom pin) -> short stub down -> GND flag
     b.W(b.P("C23", "2"), (b.P("C23", "2")[0], 262), net="GND")
     b.G(b.P("C23", "2")[0], 262, 0)

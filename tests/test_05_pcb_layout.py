@@ -61,8 +61,8 @@ def main():
     if len(net_des) != 64:
         net_des = sorted(net_des) + []
     placed = sorted(spec["placements"])
-    assert len(placed) == 64, f"expected 64 placements, got {len(placed)}"
-    assert sorted(net_des) == placed, "placements must equal the 64 netlist designators"
+    assert len(placed) == len(net_des) >= 64, f"expected {len(net_des)} placements, got {len(placed)}"
+    assert sorted(net_des) == placed, "placements must equal the netlist designators"
 
     board = spec["board"]
     R = board["radius_mm"]
@@ -191,7 +191,10 @@ def main():
 
     # mil plan == converted mm spec
     assert plan["units"] == "mil" and plan["pcbUuid"] == spec["pcbUuid"]
-    assert len(plan["placements"]) == 64
+    assert len(plan["placements"]) == len(placed)
+    for hall in ("U4", "U5", "U6"):
+        hp = spec["placements"][hall]
+        assert math.hypot(hp["x_mm"], hp["y_mm"]) <= 15.0, f"{hall} too close to Ø32 coils (R=18..50mm)"
     for d, p in spec["placements"].items():
         q = plan["placements"][d]
         assert abs(q["x"] - p["x_mm"] * K) < 0.02 and abs(q["y"] - p["y_mm"] * K) < 0.02 and q["rot"] == p["rot"]

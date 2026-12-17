@@ -7,7 +7,8 @@
   },
   "parts": [
     {"d": "J1", "dev": "DC-005-A200", "val": "DC 12V IN", "page": 0},
-    {"d": "D1", "dev": "B340A", "val": "12V 防反接", "page": 0},
+    {"d": "D1", "dev": "SS54", "val": "5A 12V 防反接", "page": 0},
+    {"d": "D4", "dev": "B340A", "val": "LM2596S 防反灌", "page": 0},
     {"d": "C1", "dev": "01EC1227SHC470UF25V", "val": "470uF/25V", "page": 0},
     {"d": "C2", "dev": "CL10B104KB8NNNC", "val": "100nF", "page": 0},
     {"d": "C3", "dev": "CL21A106KAYNNNE_C15850", "val": "10uF/25V", "page": 0},
@@ -47,7 +48,7 @@
     {"d": "C11", "dev": "CL10A105KB8NNNC", "val": "1uF VCP-VM", "page": 2},
     {"d": "C13", "dev": "CL21A106KAYNNNE_C15850", "val": "10uF VM", "page": 2},
     {"d": "C15", "dev": "CL10B104KB8NNNC", "val": "100nF VM", "page": 2},
-    {"d": "R7", "dev": "0603WAF3000T5E", "val": "300R IPROPI X", "page": 2},
+    {"d": "R7", "dev": "0603WAF1501T5E", "val": "1.5k IPROPI X (2.2A)", "page": 2},
     {"d": "R9", "dev": "0603WAF1002T5E", "val": "10k nFAULT X", "page": 2},
     {"d": "R14", "dev": "0603WAF1002T5E", "val": "10k nSLEEP下拉 X", "page": 2},
     {"d": "J2", "dev": "KF301-5.0-2P", "val": "X线圈 12V/3.5A", "page": 2},
@@ -56,7 +57,7 @@
     {"d": "C12", "dev": "CL10A105KB8NNNC", "val": "1uF VCP-VM", "page": 2},
     {"d": "C14", "dev": "CL21A106KAYNNNE_C15850", "val": "10uF VM", "page": 2},
     {"d": "C16", "dev": "CL10B104KB8NNNC", "val": "100nF VM", "page": 2},
-    {"d": "R8", "dev": "0603WAF3000T5E", "val": "300R IPROPI Y", "page": 2},
+    {"d": "R8", "dev": "0603WAF1501T5E", "val": "1.5k IPROPI Y (2.2A)", "page": 2},
     {"d": "R10", "dev": "0603WAF1002T5E", "val": "10k nFAULT Y", "page": 2},
     {"d": "R15", "dev": "0603WAF1002T5E", "val": "10k nSLEEP下拉 Y", "page": 2},
     {"d": "J3", "dev": "KF301-5.0-2P", "val": "Y线圈 12V/3.5A", "page": 2},
@@ -77,6 +78,7 @@
   "nets": {
     "J1": {"1": "VIN_12V", "2": "GND", "3": "GND"},
     "D1": {"2": "VIN_12V", "1": "+12V"},
+    "D4": {"2": "+5V", "1": "+12V"},
     "C1": {"1": "+12V", "2": "GND"},
     "C2": {"1": "+12V", "2": "GND"},
     "C3": {"1": "+12V", "2": "GND"},
@@ -121,8 +123,8 @@
     "SW3": {"1": "USER_BTN", "2": "USER_BTN", "3": "GND", "4": "GND"},
     "R4": {"1": "LED_MCU", "2": "LED_DIN"},
     "J5": {"1": "+5V", "2": "LED_DIN", "3": "GND"},
-    "U9": {"1": "PPS_SYNC", "2": "GND", "3": "+5V"},
-    "C23": {"1": "+5V", "2": "GND"},
+    "U9": {"1": "PPS_SYNC", "2": "GND", "3": "+3V3"},
+    "C23": {"1": "+3V3", "2": "GND"},
 
     "U2": {
       "1": "X_PWM", "2": "X_DIR", "3": "X_nSLEEP", "4": "X_nFAULT", "5": "+3V3",

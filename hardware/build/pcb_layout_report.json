@@ -3,7 +3,7 @@
  "pcb": "PCB1",
  "pcbUuid": "23647d4da74b588c",
  "generatedBy": "workflow/pcb_verify.py",
- "checkedAt": "2026-12-16 20:50:22",
+ "checkedAt": "2026-12-17 13:59:16",
  "board": {
   "shape": "circle",
   "diameter_mm": 100.0,
@@ -15,11 +15,11 @@
   "outline_segments": 128
  },
  "editor_verification": {
-  "components": 64,
-  "total_pads": 239,
-  "pads_with_net": 222,
+  "components": 65,
+  "total_pads": 241,
+  "pads_with_net": 224,
   "nets_with_pads": 45,
-  "components_matching_plan": 64,
+  "components_matching_plan": 65,
   "placement_mismatches": 0,
   "extra_components": [],
   "outline_primitives": 1,
@@ -40,12 +40,12 @@
   "silk_labels_ok": true,
   "routed": true,
   "auto_routed": {
-   "lines": 723,
+   "lines": 674,
    "byLayer": {
-    "1": 573,
-    "2": 150
+    "1": 554,
+    "2": 120
    },
-   "vias": 88
+   "vias": 80
   },
   "copper_pours": 2,
   "nets_with_copper": 45,

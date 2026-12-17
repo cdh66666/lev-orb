@@ -2,7 +2,7 @@
  "project": "lev-orb-base",
  "pcbUuid": "23647d4da74b588c",
  "generatedBy": "workflow/pcb_verify.py",
- "checkedAt": "2026-12-16 20:50:22",
+ "checkedAt": "2026-12-17 13:59:16",
  "board": {
   "diameter_mm": 100.0,
   "layers": 2,
@@ -25,12 +25,12 @@
   "note": "规整布局 v4 下发后的内置自动布线作业（30 轮迭代，PCB Score 982.46）；结果 lines 717 / vias 77 / 45 网全有铜，但 DRC 报 12 条 Safe Spacing（U2 散热盘 4 个热过孔 vs X_NFAULT/X_DIR/+12V 三条 L2 竖线）。随后用 workflow/js/pcb_reroute_fix.js 局部拆线重布：删 4 段（含 +12V 斜段 f94dac81e9691bff）重建 13 段 + 3 个过孔（另一次更正 +12V 3 个过孔间距，删 6 段重建 6 段 + 3 过孔）→ DRC 0；保存重开后实测 723 段（L1 573 / L2 150）/ 88 过孔（含装载后并入的 8 个既有过孔）/ 45 网全有铜 / 覆铜 2 块"
  },
  "copper": {
-  "track_segments": 723,
+  "track_segments": 674,
   "track_segments_by_layer": {
-   "1": 573,
-   "2": 150
+   "1": 554,
+   "2": 120
   },
-  "vias": 88,
+  "vias": 80,
   "pours": [
    {
     "getState_PourName": "GND_POUR_L1",

@@ -19,20 +19,20 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "d60367c8384cf496": {
-        "uuid": "d60367c8384cf496",
-        "title": "底座原理图",
-        "zIndex": 2
+      "84c1a8b70fff9f65": {
+        "uuid": "84c1a8b70fff9f65",
+        "title": "Board1",
+        "zIndex": 3
       }
     },
     "schematics": {
       "4f5b5a6cf461da38": {
         "uuid": "4f5b5a6cf461da38",
         "name": "Schematic1",
-        "board": "",
+        "board": "84c1a8b70fff9f65",
         "source": "",
-        "version": "1797485048662",
-        "updateTime": 1797485048662
+        "version": "1797485731414",
+        "updateTime": 1797485731414
       }
     },
     "sheets": {
@@ -77,11 +77,11 @@
       "23647d4da74b588c": {
         "uuid": "23647d4da74b588c",
         "title": "PCB1",
-        "board": "d60367c8384cf496",
+        "board": "84c1a8b70fff9f65",
         "parent_uuid": "",
         "source": "",
-        "version": "1797424954569",
-        "updateTime": 1797424954569
+        "version": "1797487122479",
+        "updateTime": 1797487122479
       }
     },
     "panels": {

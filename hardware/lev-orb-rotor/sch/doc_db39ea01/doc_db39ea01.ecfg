@@ -1,0 +1,3 @@
+{"type":"DOCHEAD","ticket":4}||{"docType":"SCH","client":"6dfe92fe7bd19d7b","uuid":"db39ea01c6b3d0fd","updateTime":1797485922494,"version":"1797485922494","editVersion":"4.1.126","user":{}}|
+{"type":"META","ticket":3,"id":"META"}||{"title":"Schematic1","source":"","board":"23ee0a61b813b061","zIndex":null}|
+{"type":"DELETE_DOC","ticket":4,"id":"DELETE_DOC"}||{"isDelete":true}

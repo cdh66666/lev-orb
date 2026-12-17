@@ -1,0 +1,13 @@
+{
+ "consistent": true,
+ "count": 1,
+ "sampleKeys": [
+  "type",
+  "rule",
+  "net",
+  "primitives"
+ ],
+ "violations": [
+  "{\"type\":\"warn\",\"rule\":\"ATTRMATCHCODE\",\"primitives\":[{\"primitiveId\":\"48bfebee48016609\",\"sheet\":\"a13be2f0a9a4c6cd\",\"name\":\"L1($1I289)\"}]}"
+ ]
+}

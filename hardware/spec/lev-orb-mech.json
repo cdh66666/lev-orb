@@ -1,0 +1,74 @@
+{
+  "about": "lev-orb 整机机械/结构概念规格（v1，2026-12-17 第 9 轮）：底座 Ø120×47 + 悬浮球 Ø110 + 双叶片旋转 POV 转子。所有尺寸 mm，Z 向上；底座板 PCB 为 hardware/build/3d/lev-orb-base.obj.zip（由当前 PCB1 真实 3D 导出）。",
+  "project": "lev-orb",
+  "units": "mm",
+  "coordinate": "origin = base center on table top; +X east (USB-C), +Y north (Y coil J3), +Z up",
+  "base": {
+    "outer_d": 120.0,
+    "body_top_z": 44.0,
+    "total_top_z": 47.0,
+    "wall_t": 4.0,
+    "floor_z0": 2.0,
+    "floor_z1": 6.0,
+    "feet": {"count": 4, "r": 7.0, "h": 2.0, "ring_r": 50.0, "angles_deg": [45, 135, 225, 315]},
+    "pcb_top_z": 30.0,
+    "pcb_t": 1.6,
+    "mount_holes": {"d": 3.2, "ring_r": 45.5, "xy": [[32.17, 32.17], [-32.17, 32.17], [-32.17, -32.17], [32.17, -32.17]], "standoff_h": 22.4, "standoff_d": 5.5},
+    "coils": {"outer_d": 32.0, "height": 11.0, "z0": 6.0, "xy": [[34.0, 0.0], [0.0, 34.0], [-34.0, 0.0], [0.0, -34.0]], "note": "2 只一组：X 轴 (∓34,0) 接 J2，Y 轴 (0,±34) 接 J3；位于环形磁体下方"},
+    "ring_magnet": {"od": 100.0, "id": 60.0, "h": 10.0, "z0": 17.2, "note": "排斥式磁悬浮套件底座环磁；上表面距 PCB 底面 1.2mm"},
+    "led_ring": {"pcb_r0": 50.5, "pcb_r1": 54.5, "count": 16, "r": 52.4, "z": 42.8, "note": "WS2812 16 位灯环，接底座板 J5；上覆磨砂扩散环"},
+    "top_cover": {"rim_r0": 55.0, "rim_r1": 60.0, "diffuser_r0": 50.2, "diffuser_r1": 55.0, "glass_r": 50.2, "t": 3.0, "z0": 44.0, "z1": 47.0, "note": "铝环 + 半透磨砂灯环 + 烟色亚克力中心窗；顶面 3 个按键针孔对准 SW1–SW3"},
+    "buttons_xy": [[10.0, 35.5], [17.4, 35.5], [24.8, 35.5]],
+    "ports": {
+      "J1": {"side": "west (-X)", "cut_z": [28.0, 31.5], "cut_w": 9.0, "note": "DC-005 12V 输入，机内导套延伸至外壳"},
+      "J4": {"side": "east (+X)", "cut_z": [29.0, 33.0], "cut_w": 10.5, "note": "USB-C 东缘 rot90 贴边，内凹 0.45mm；机内导套延伸至外壳"}
+    }
+  },
+  "orb": {
+    "outer_d": 110.0,
+    "wall_t": 1.8,
+    "gap_mm": 35.0,
+    "bottom_z": 82.0,
+    "center_z": 137.0,
+    "top_z": 192.0,
+    "shell": "透明亚克力空心球 Ø110，内壁轻喷磨砂；上下极点各一枚 POM 轴承座",
+    "float_magnet": {
+      "magnet_od": 52.0, "magnet_id": 20.0, "magnet_h": 10.0, "magnet_z_local": [-40.0, -30.0],
+      "yoke_od": 54.0, "yoke_id": 20.0, "yoke_h": 3.0, "yoke_z_local": [-43.0, -40.0],
+      "note": "N52 环形悬浮磁体 + 钢轭；与底座环磁排斥，气隙 35mm（球底 82 − 底座顶 47）"
+    },
+    "shaft": {"d": 4.0, "length": 104.0, "note": "不锈钢/碳纤维立轴，上下蓝宝石/钢珠枢轴"},
+    "rotor": {
+      "pcb_d": 50.0,
+      "pcb_t": 1.6,
+      "pcb_z_local": [6.0, 7.6],
+      "hub": {"d": 24.0, "z_local": [-6.0, 0.0]},
+      "blades": 2,
+      "arcs_radius": [28.0, 36.0, 44.0],
+      "arc_width": 5.0,
+      "arc_thickness": 1.2,
+      "leds_per_arc": 16,
+      "leds_total": 96,
+      "blade_note": "双叶片子午盘：+X / -X 各 3 条同心半圆弧骨架（r=28/36/44），每条 16 颗 SK9822（5050），盘面开窗；绕 Z 轴旋转形成 3 层球壳体积点云",
+      "electronics": {
+        "mcu": "ESP32-C3 SuperMini (rotor PCB top)",
+        "battery": "1S LiPo 400mAh 30x20x6 (under PCB)",
+        "charger": "TP4056 Type-C module",
+        "boost": "MT3608 5V boost module",
+        "sync": "38kHz IR LED at hub rim -> base U9 TSOP38238 (PPS_SYNC)",
+        "drive_magnets": "2 x N52 disc D8x3 at hub rim, 15Hz rotating field from base coils",
+        "c3_leds": "2 x 48 SK9822 dual clock strips"
+      }
+    }
+  },
+  "pov": {
+    "slices": 128,
+    "samples_per_slice": 96,
+    "slices_note": "96 颗 LED × 128 角度切片；转动 12–15 rps 时人眼积分成体积球壳"
+  },
+  "files": {
+    "pcb_3d_obj_zip": "hardware/build/3d/lev-orb-base.obj.zip",
+    "renders": "hardware/build/3d/renders/",
+    "procurement_doc": "docs/08-3D装配与采购清单.md"
+  }
+}

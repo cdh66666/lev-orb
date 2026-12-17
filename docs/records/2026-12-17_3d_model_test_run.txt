@@ -1,0 +1,77 @@
+lev-orb 第 9 轮实测记录 · 2026-12-17 · 真实 PCB 3D → 整机 3D 建模渲染 + 采购清单
+======================================================================
+
+[1] PCB 真实 3D 导出（嘉立创EDA专业版 4.1.126 lceda-pro invoke）
+API: eda.pcb_ManufactureData.get3DFile('lev-orb-base','obj',['Component Model','Via','Silkscreen','Wire In Signal Layer'],'Outfit',true)
+STEP 探测: Outfit('Component Model')=26,462,172B/4.8s; full=35,393,540B/15.9s（CLI 返回上限 8MB，未落盘）
+OBJ ZIP 实测: 2,801,389B; obj=9,910,721B; mtl=2,527B; 64,414 顶点 / 106,292 面; bbox x/y ±49.99mm, z -5.0..11.07mm
+材质槽: mtl1..mtl31（mtl30 板面 17,894 面 / mtl31 铜 14,592 / mtl10 黑 12,705 / mtl6 金 6,305…）；OBJ 无阻焊色→Blender 映射
+
+[2] 3D 预览截图（探测）: openPcb3DPreview + getCurrentRenderedAreaImage → tmp/pcb3d_preview.png 662,824B（webgpu fps1 ptNum18965）
+
+[3] 建模/渲染脚本
+workflow/build_3d_scene.py（Blender 5.1.2, Cycles OPTIX RTX 4060 + OIDN, AgX Medium High Contrast）
+shots: base_assembled base_open base_coils base_exploded orb_detail orb_exploded full_hero full_night full_front
+POV_TRAILS 12288 tris 24576 verts（3 球壳×16 纬圈=48 弧带；96 LED×128 切片）
+
+[4] 原始渲染 hardware/build/3d/renders/（1200x1500, 64/80 spp, 9 张总 2 分 45 秒）
+   1604041  hardware/build/3d/renders/base_assembled.png
+   1660254  hardware/build/3d/renders/base_coils.png
+   1369732  hardware/build/3d/renders/base_exploded.png
+   1658593  hardware/build/3d/renders/base_open.png
+   1408126  hardware/build/3d/renders/full_front.png
+   1612782  hardware/build/3d/renders/full_hero.png
+   1583283  hardware/build/3d/renders/full_night.png
+   1560893  hardware/build/3d/renders/orb_detail.png
+   1296788  hardware/build/3d/renders/orb_exploded.png
+
+[5] 标注成品 hardware/build/3d/post/（postfx_3d.py）与总览
+   2486964  hardware/build/3d/lev-orb-3d_overview.png
+   1210540  hardware/build/3d/post/base_assembled.png
+   1309080  hardware/build/3d/post/base_coils.png
+    978923  hardware/build/3d/post/base_exploded.png
+   1272448  hardware/build/3d/post/base_open.png
+   1074465  hardware/build/3d/post/full_front.png
+   1265508  hardware/build/3d/post/full_hero.png
+   1222205  hardware/build/3d/post/full_night.png
+   1242254  hardware/build/3d/post/orb_detail.png
+    978687  hardware/build/3d/post/orb_exploded.png
+docs/images/3d_*.jpg:
+     74225  docs/images/3d_base_assembled.jpg
+     86782  docs/images/3d_base_coils.jpg
+     62904  docs/images/3d_base_exploded.jpg
+     83817  docs/images/3d_base_open.jpg
+     92883  docs/images/3d_full_front.jpg
+    101386  docs/images/3d_full_hero.jpg
+    105699  docs/images/3d_full_night.jpg
+    107177  docs/images/3d_orb_detail.jpg
+     74924  docs/images/3d_orb_exploded.jpg
+    292368  docs/images/3d_overview.jpg
+
+[6] sha256（renders）
+f9138b6e511f6e7b…  *hardware/build/3d/renders/base_assembled.png
+a0017659d91fabe6…  *hardware/build/3d/renders/base_coils.png
+7acc675ab7f4298c…  *hardware/build/3d/renders/base_exploded.png
+b5848434c534c7c3…  *hardware/build/3d/renders/base_open.png
+59455ed877b40227…  *hardware/build/3d/renders/full_front.png
+7303ac6d7eb1c860…  *hardware/build/3d/renders/full_hero.png
+abbded26317fc184…  *hardware/build/3d/renders/full_night.png
+76b577ebbb1ff8f0…  *hardware/build/3d/renders/orb_detail.png
+b93eda88bb31bbc0…  *hardware/build/3d/renders/orb_exploded.png
+047375af4dc09556…  *hardware/build/3d/lev-orb-3d_overview.png
+
+[7] 规格: hardware/spec/lev-orb-mech.json（底座 Ø120×47 / 球 Ø110 心 z137 气隙 35 / 4 线圈 Ø32 / 环磁 Ø100-60×10 z17.2-27.2 / LED 环 r52.4 16 颗 / 顶盖 44-47 / 悬浮磁体 Ø52-20×10 / 立轴 Ø4×104 / 转子 Ø50 盘 + 6 弧 r28-36-44 ×16 LED=96 / POV 128 切片）
+
+[8] 采购清单: docs/08-3D装配与采购清单.md（底座 27 料号 64 位号 BOM + 整机新增 22 项 + 预算 ≈¥440–810 估算）
+
+[9] 测试
+$ python tests/run_all.py
+PASS test_01_toolchain.py  PASS test_01_toolchain
+PASS test_02_project_files.py  PASS test_02_project_files
+PASS test_03_netlist_contract.py  PASS test_03_netlist_contract
+PASS test_04_erc_clean.py  PASS test_04_erc_clean
+PASS test_05_pcb_layout.py  PASS test_05_pcb_layout
+
+5/5 passed
+
+结论: 测试 5/5 passed；3D 建模/渲染/后处理/文档全部落盘；渲染图为概念建模渲染（非实拍），外壳/球/叶片无加工图、转子 PCB 未设计（M3）如实记录于 docs/08 §7。

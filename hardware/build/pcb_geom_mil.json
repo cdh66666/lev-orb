@@ -1,2 +1,1177 @@
-
-{"ok":true,"value":{"C1":{"fp":"CAP-TH_BD8.0-P3.50-D0.6-FD","geom":{"bodyBBox":{"minX":-160.97912689326714,"minY":-162.761,"maxX":163.97912689326714,"maxY":162.5},"fullBBox":{"minX":-160.97912689326714,"minY":-162.761,"maxX":163.97912689326714,"maxY":162.5},"nPads":2}},"C2":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C3":{"fp":"C0805","geom":{"bodyBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"fullBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"nPads":2}},"C4":{"fp":"CAP-TH_BD6.3-P2.50-D0.5-FD","geom":{"bodyBBox":{"minX":-129.01999999999998,"minY":-129.01999999999998,"maxX":129.01999999999998,"maxY":129.01999999999998},"fullBBox":{"minX":-129.01999999999998,"minY":-129.01999999999998,"maxX":129.01999999999998,"maxY":129.01999999999998},"nPads":2}},"C5":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C6":{"fp":"C0805","geom":{"bodyBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"fullBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"nPads":2}},"C7":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C8":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C9":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C10":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C11":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C12":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C13":{"fp":"C0805","geom":{"bodyBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"fullBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"nPads":2}},"C14":{"fp":"C0805","geom":{"bodyBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"fullBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"nPads":2}},"C15":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C16":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C17":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C18":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C19":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C20":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C21":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C22":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C23":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C25":{"fp":"C0805","geom":{"bodyBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"fullBBox":{"minX":-80.307,"minY":-38.575,"maxX":80.307,"maxY":38.575},"nPads":2}},"C26":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C27":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"C28":{"fp":"C0603","geom":{"bodyBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"fullBBox":{"minX":-59.721,"minY":-32.954,"maxX":59.725,"maxY":32.957},"nPads":2}},"D1":{"fp":"SMA_L4.3-W2.6-LS5.1-RD","geom":{"bodyBBox":{"minX":-117.45599999999999,"minY":-59.257,"maxX":105.476,"maxY":59.249},"fullBBox":{"minX":-125.985,"minY":-59.257,"maxX":125.985,"maxY":59.249},"nPads":2}},"D2":{"fp":"SMA_L4.3-W2.6-LS5.1-RD","geom":{"bodyBBox":{"minX":-117.45599999999999,"minY":-59.257,"maxX":105.476,"maxY":59.249},"fullBBox":{"minX":-125.985,"minY":-59.257,"maxX":125.985,"maxY":59.249},"nPads":2}},"D3":{"fp":"SMA_L4.3-W2.6-LS5.1-RD","geom":{"bodyBBox":{"minX":-117.45599999999999,"minY":-59.257,"maxX":105.476,"maxY":59.249},"fullBBox":{"minX":-125.985,"minY":-59.257,"maxX":125.985,"maxY":59.249},"nPads":2}},"J1":{"fp":"DC-IN-TH_DC-005-A200","geom":{"bodyBBox":{"minX":-425.375,"minY":-105.78999999999999,"maxX":143.779,"maxY":273.824},"fullBBox":{"minX":-425.375,"minY":-121.0775,"maxX":150.59050000000002,"maxY":273.824},"nPads":3}},"J2":{"fp":"CONN-TH_P5.00_KF301-5.0-2P","geom":{"bodyBBox":{"minX":-204.31599999999997,"minY":-153.13099999999997,"maxX":229.724,"maxY":162.48},"fullBBox":{"minX":-204.31599999999997,"minY":-153.13099999999997,"maxX":229.724,"maxY":162.48},"nPads":2}},"J3":{"fp":"CONN-TH_P5.00_KF301-5.0-2P","geom":{"bodyBBox":{"minX":-204.31599999999997,"minY":-153.13099999999997,"maxX":229.724,"maxY":162.48},"fullBBox":{"minX":-204.31599999999997,"minY":-153.13099999999997,"maxX":229.724,"maxY":162.48},"nPads":2}},"J4":{"fp":"USB-C_SMD-TYPE-C-31-M-12_1","geom":{"bodyBBox":{"minX":-180.944,"minY":-205.555,"maxX":181.024,"maxY":109.785},"fullBBox":{"minX":-193.902,"minY":-205.555,"maxX":193.902,"maxY":122.999},"nPads":16}},"J5":{"fp":"CONN-TH_3P-P2.50_HC-XH-3A-G","geom":{"bodyBBox":{"minX":-201.849,"minY":-99.488,"maxX":201.85,"maxY":305},"fullBBox":{"minX":-201.849,"minY":-99.488,"maxX":201.85,"maxY":305},"nPads":3}},"J6":{"fp":"CONN-TH_4P-P2.50-XH2.54-4P","geom":{"bodyBBox":{"minX":-251.063,"minY":-139.841,"maxX":251.063,"maxY":98.503},"fullBBox":{"minX":-251.063,"minY":-139.841,"maxX":251.063,"maxY":98.503},"nPads":4}},"L1":{"fp":"IND-SMD_L13.5-W12.7_CXP1250","geom":{"bodyBBox":{"minX":-255,"minY":-255,"maxX":255,"maxY":255},"fullBBox":{"minX":-285.4365,"minY":-255,"maxX":285.4365,"maxY":255},"nPads":2}},"R1":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R2":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R3":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R4":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R5":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R6":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R7":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R8":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R9":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R10":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R11":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R12":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R13":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R14":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"R15":{"fp":"R0603","geom":{"bodyBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"fullBBox":{"minX":-57.531,"minY":-29.008,"maxX":57.531,"maxY":29.008},"nPads":2}},"SW1":{"fp":"SW-SMD_4P-L5.2-W5.2-P3.70-LS6.4-TL_TS-1187A-B-F-B","geom":{"bodyBBox":{"minX":-130.411,"minY":-107.362,"maxX":128.054,"maxY":107.362},"fullBBox":{"minX":-133.861,"minY":-107.362,"maxX":133.861,"maxY":107.362},"nPads":4}},"SW2":{"fp":"SW-SMD_4P-L5.2-W5.2-P3.70-LS6.4-TL_TS-1187A-B-F-B","geom":{"bodyBBox":{"minX":-130.411,"minY":-107.362,"maxX":128.054,"maxY":107.362},"fullBBox":{"minX":-133.861,"minY":-107.362,"maxX":133.861,"maxY":107.362},"nPads":4}},"SW3":{"fp":"SW-SMD_4P-L5.2-W5.2-P3.70-LS6.4-TL_TS-1187A-B-F-B","geom":{"bodyBBox":{"minX":-130.411,"minY":-107.362,"maxX":128.054,"maxY":107.362},"fullBBox":{"minX":-133.861,"minY":-107.362,"maxX":133.861,"maxY":107.362},"nPads":4}},"U1":{"fp":"WIRELM-SMD_ESP32-S3-WROOM-1","geom":{"bodyBBox":{"minX":-359.331,"minY":-365.002,"maxX":360,"maxY":650.471},"fullBBox":{"minX":-374.0175,"minY":-379.72249999999997,"maxX":374.01750000000004,"maxY":650.471},"nPads":49}},"U2":{"fp":"HTSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL-EP","geom":{"bodyBBox":{"minX":-125.9455,"minY":-153.54549999999998,"maxX":104.425,"maxY":126.08399999999999},"fullBBox":{"minX":-125.9455,"minY":-153.54549999999998,"maxX":104.425,"maxY":147.5},"nPads":17}},"U3":{"fp":"HTSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL-EP","geom":{"bodyBBox":{"minX":-125.9455,"minY":-153.54549999999998,"maxX":104.425,"maxY":126.08399999999999},"fullBBox":{"minX":-125.9455,"minY":-153.54549999999998,"maxX":104.425,"maxY":147.5},"nPads":17}},"U4":{"fp":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR","geom":{"bodyBBox":{"minX":-47.344,"minY":-63.087,"maxX":65.357,"maxY":63.087},"fullBBox":{"minX":-59.05499999999999,"minY":-63.087,"maxX":65.357,"maxY":63.087},"nPads":3}},"U5":{"fp":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR","geom":{"bodyBBox":{"minX":-47.344,"minY":-63.087,"maxX":65.357,"maxY":63.087},"fullBBox":{"minX":-59.05499999999999,"minY":-63.087,"maxX":65.357,"maxY":63.087},"nPads":3}},"U6":{"fp":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR","geom":{"bodyBBox":{"minX":-47.344,"minY":-63.087,"maxX":65.357,"maxY":63.087},"fullBBox":{"minX":-59.05499999999999,"minY":-63.087,"maxX":65.357,"maxY":63.087},"nPads":3}},"U7":{"fp":"TO-263-5_L10.2-W8.6-P1.70-LS14.4-BR","geom":{"bodyBBox":{"minX":-344.353,"minY":-206.394,"maxX":275.59099999999995,"maxY":206.394},"fullBBox":{"minX":-373.18850000000003,"minY":-208.40950000000004,"maxX":275.59099999999995,"maxY":208.40950000000004},"nPads":6}},"U8":{"fp":"SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR","geom":{"bodyBBox":{"minX":-141.833,"minY":-133.953,"maxX":198.8845,"maxY":133.953},"fullBBox":{"minX":-162.99099999999999,"minY":-133.953,"maxX":198.8845,"maxY":133.953},"nPads":4}},"U9":{"fp":"SENSOR-TG_TSOP38236","geom":{"bodyBBox":{"minX":-112.30399999999999,"minY":-138.858,"maxX":109.943,"maxY":60.12},"fullBBox":{"minX":-131.496,"minY":-138.858,"maxX":131.496,"maxY":60.12},"nPads":3}}},"logs":[],"durationMs":74}
+{
+  "ok": true,
+  "value": {
+    "C1": {
+      "fp": "CAP-TH_BD8.0-P3.50-D0.6-FD",
+      "geom": {
+        "bodyBBox": {
+          "minX": -160.97912689326714,
+          "minY": -162.761,
+          "maxX": 163.97912689326714,
+          "maxY": 162.5
+        },
+        "fullBBox": {
+          "minX": -160.97912689326714,
+          "minY": -162.761,
+          "maxX": 163.97912689326714,
+          "maxY": 162.5
+        },
+        "nPads": 2
+      }
+    },
+    "C2": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C3": {
+      "fp": "C0805",
+      "geom": {
+        "bodyBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "fullBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "nPads": 2
+      }
+    },
+    "C4": {
+      "fp": "CAP-TH_BD6.3-P2.50-D0.5-FD",
+      "geom": {
+        "bodyBBox": {
+          "minX": -129.01999999999998,
+          "minY": -129.01999999999998,
+          "maxX": 129.01999999999998,
+          "maxY": 129.01999999999998
+        },
+        "fullBBox": {
+          "minX": -129.01999999999998,
+          "minY": -129.01999999999998,
+          "maxX": 129.01999999999998,
+          "maxY": 129.01999999999998
+        },
+        "nPads": 2
+      }
+    },
+    "C5": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C6": {
+      "fp": "C0805",
+      "geom": {
+        "bodyBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "fullBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "nPads": 2
+      }
+    },
+    "C7": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C8": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C9": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C10": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C11": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C12": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C13": {
+      "fp": "C0805",
+      "geom": {
+        "bodyBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "fullBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "nPads": 2
+      }
+    },
+    "C14": {
+      "fp": "C0805",
+      "geom": {
+        "bodyBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "fullBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "nPads": 2
+      }
+    },
+    "C15": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C16": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C17": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C18": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C19": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C20": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C21": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C22": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C23": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C25": {
+      "fp": "C0805",
+      "geom": {
+        "bodyBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "fullBBox": {
+          "minX": -80.307,
+          "minY": -38.575,
+          "maxX": 80.307,
+          "maxY": 38.575
+        },
+        "nPads": 2
+      }
+    },
+    "C26": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C27": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "C28": {
+      "fp": "C0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "fullBBox": {
+          "minX": -59.721,
+          "minY": -32.954,
+          "maxX": 59.725,
+          "maxY": 32.957
+        },
+        "nPads": 2
+      }
+    },
+    "D1": {
+      "fp": "SMA_L4.3-W2.6-LS5.1-RD",
+      "geom": {
+        "bodyBBox": {
+          "minX": -117.45599999999999,
+          "minY": -59.257,
+          "maxX": 105.476,
+          "maxY": 59.249
+        },
+        "fullBBox": {
+          "minX": -125.985,
+          "minY": -59.257,
+          "maxX": 125.985,
+          "maxY": 59.249
+        },
+        "nPads": 2
+      }
+    },
+    "D2": {
+      "fp": "SMA_L4.3-W2.6-LS5.1-RD",
+      "geom": {
+        "bodyBBox": {
+          "minX": -117.45599999999999,
+          "minY": -59.257,
+          "maxX": 105.476,
+          "maxY": 59.249
+        },
+        "fullBBox": {
+          "minX": -125.985,
+          "minY": -59.257,
+          "maxX": 125.985,
+          "maxY": 59.249
+        },
+        "nPads": 2
+      }
+    },
+    "D3": {
+      "fp": "SMA_L4.3-W2.6-LS5.1-RD",
+      "geom": {
+        "bodyBBox": {
+          "minX": -117.45599999999999,
+          "minY": -59.257,
+          "maxX": 105.476,
+          "maxY": 59.249
+        },
+        "fullBBox": {
+          "minX": -125.985,
+          "minY": -59.257,
+          "maxX": 125.985,
+          "maxY": 59.249
+        },
+        "nPads": 2
+      }
+    },
+    "J1": {
+      "fp": "DC-IN-TH_DC-005-A200",
+      "geom": {
+        "bodyBBox": {
+          "minX": -425.375,
+          "minY": -105.78999999999999,
+          "maxX": 143.779,
+          "maxY": 273.824
+        },
+        "fullBBox": {
+          "minX": -425.375,
+          "minY": -121.0775,
+          "maxX": 150.59050000000002,
+          "maxY": 273.824
+        },
+        "nPads": 3
+      }
+    },
+    "J2": {
+      "fp": "CONN-TH_P5.00_KF301-5.0-2P",
+      "geom": {
+        "bodyBBox": {
+          "minX": -204.31599999999997,
+          "minY": -153.13099999999997,
+          "maxX": 229.724,
+          "maxY": 162.48
+        },
+        "fullBBox": {
+          "minX": -204.31599999999997,
+          "minY": -153.13099999999997,
+          "maxX": 229.724,
+          "maxY": 162.48
+        },
+        "nPads": 2
+      }
+    },
+    "J3": {
+      "fp": "CONN-TH_P5.00_KF301-5.0-2P",
+      "geom": {
+        "bodyBBox": {
+          "minX": -204.31599999999997,
+          "minY": -153.13099999999997,
+          "maxX": 229.724,
+          "maxY": 162.48
+        },
+        "fullBBox": {
+          "minX": -204.31599999999997,
+          "minY": -153.13099999999997,
+          "maxX": 229.724,
+          "maxY": 162.48
+        },
+        "nPads": 2
+      }
+    },
+    "J4": {
+      "fp": "USB-C_SMD-TYPE-C-31-M-12_1",
+      "geom": {
+        "bodyBBox": {
+          "minX": -180.944,
+          "minY": -205.555,
+          "maxX": 181.024,
+          "maxY": 109.785
+        },
+        "fullBBox": {
+          "minX": -193.902,
+          "minY": -205.555,
+          "maxX": 193.902,
+          "maxY": 122.999
+        },
+        "nPads": 16
+      }
+    },
+    "J5": {
+      "fp": "CONN-TH_3P-P2.50_HC-XH-3A-G",
+      "geom": {
+        "bodyBBox": {
+          "minX": -201.849,
+          "minY": -99.488,
+          "maxX": 201.85,
+          "maxY": 305
+        },
+        "fullBBox": {
+          "minX": -201.849,
+          "minY": -99.488,
+          "maxX": 201.85,
+          "maxY": 305
+        },
+        "nPads": 3
+      }
+    },
+    "J6": {
+      "fp": "CONN-TH_4P-P2.50-XH2.54-4P",
+      "geom": {
+        "bodyBBox": {
+          "minX": -251.063,
+          "minY": -139.841,
+          "maxX": 251.063,
+          "maxY": 98.503
+        },
+        "fullBBox": {
+          "minX": -251.063,
+          "minY": -139.841,
+          "maxX": 251.063,
+          "maxY": 98.503
+        },
+        "nPads": 4
+      }
+    },
+    "L1": {
+      "fp": "IND-SMD_L13.5-W12.7_CXP1250",
+      "geom": {
+        "bodyBBox": {
+          "minX": -255,
+          "minY": -255,
+          "maxX": 255,
+          "maxY": 255
+        },
+        "fullBBox": {
+          "minX": -285.4365,
+          "minY": -255,
+          "maxX": 285.4365,
+          "maxY": 255
+        },
+        "nPads": 2
+      }
+    },
+    "R1": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R2": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R3": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R4": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R5": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R6": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R7": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R8": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R9": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R10": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R11": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R12": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R13": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R14": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "R15": {
+      "fp": "R0603",
+      "geom": {
+        "bodyBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "fullBBox": {
+          "minX": -57.531,
+          "minY": -29.008,
+          "maxX": 57.531,
+          "maxY": 29.008
+        },
+        "nPads": 2
+      }
+    },
+    "SW1": {
+      "fp": "SW-SMD_4P-L5.2-W5.2-P3.70-LS6.4-TL_TS-1187A-B-F-B",
+      "geom": {
+        "bodyBBox": {
+          "minX": -130.411,
+          "minY": -107.362,
+          "maxX": 128.054,
+          "maxY": 107.362
+        },
+        "fullBBox": {
+          "minX": -133.861,
+          "minY": -107.362,
+          "maxX": 133.861,
+          "maxY": 107.362
+        },
+        "nPads": 4
+      }
+    },
+    "SW2": {
+      "fp": "SW-SMD_4P-L5.2-W5.2-P3.70-LS6.4-TL_TS-1187A-B-F-B",
+      "geom": {
+        "bodyBBox": {
+          "minX": -130.411,
+          "minY": -107.362,
+          "maxX": 128.054,
+          "maxY": 107.362
+        },
+        "fullBBox": {
+          "minX": -133.861,
+          "minY": -107.362,
+          "maxX": 133.861,
+          "maxY": 107.362
+        },
+        "nPads": 4
+      }
+    },
+    "SW3": {
+      "fp": "SW-SMD_4P-L5.2-W5.2-P3.70-LS6.4-TL_TS-1187A-B-F-B",
+      "geom": {
+        "bodyBBox": {
+          "minX": -130.411,
+          "minY": -107.362,
+          "maxX": 128.054,
+          "maxY": 107.362
+        },
+        "fullBBox": {
+          "minX": -133.861,
+          "minY": -107.362,
+          "maxX": 133.861,
+          "maxY": 107.362
+        },
+        "nPads": 4
+      }
+    },
+    "U1": {
+      "fp": "WIRELM-SMD_ESP32-S3-WROOM-1",
+      "geom": {
+        "bodyBBox": {
+          "minX": -359.331,
+          "minY": -365.002,
+          "maxX": 360,
+          "maxY": 650.471
+        },
+        "fullBBox": {
+          "minX": -374.0175,
+          "minY": -379.72249999999997,
+          "maxX": 374.01750000000004,
+          "maxY": 650.471
+        },
+        "nPads": 49
+      }
+    },
+    "U2": {
+      "fp": "HTSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL-EP",
+      "geom": {
+        "bodyBBox": {
+          "minX": -125.9455,
+          "minY": -153.54549999999998,
+          "maxX": 104.425,
+          "maxY": 126.08399999999999
+        },
+        "fullBBox": {
+          "minX": -125.9455,
+          "minY": -153.54549999999998,
+          "maxX": 104.425,
+          "maxY": 147.5
+        },
+        "nPads": 17
+      }
+    },
+    "U3": {
+      "fp": "HTSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL-EP",
+      "geom": {
+        "bodyBBox": {
+          "minX": -125.9455,
+          "minY": -153.54549999999998,
+          "maxX": 104.425,
+          "maxY": 126.08399999999999
+        },
+        "fullBBox": {
+          "minX": -125.9455,
+          "minY": -153.54549999999998,
+          "maxX": 104.425,
+          "maxY": 147.5
+        },
+        "nPads": 17
+      }
+    },
+    "U4": {
+      "fp": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "geom": {
+        "bodyBBox": {
+          "minX": -47.344,
+          "minY": -63.087,
+          "maxX": 65.357,
+          "maxY": 63.087
+        },
+        "fullBBox": {
+          "minX": -59.05499999999999,
+          "minY": -63.087,
+          "maxX": 65.357,
+          "maxY": 63.087
+        },
+        "nPads": 3
+      }
+    },
+    "U5": {
+      "fp": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "geom": {
+        "bodyBBox": {
+          "minX": -47.344,
+          "minY": -63.087,
+          "maxX": 65.357,
+          "maxY": 63.087
+        },
+        "fullBBox": {
+          "minX": -59.05499999999999,
+          "minY": -63.087,
+          "maxX": 65.357,
+          "maxY": 63.087
+        },
+        "nPads": 3
+      }
+    },
+    "U6": {
+      "fp": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "geom": {
+        "bodyBBox": {
+          "minX": -47.344,
+          "minY": -63.087,
+          "maxX": 65.357,
+          "maxY": 63.087
+        },
+        "fullBBox": {
+          "minX": -59.05499999999999,
+          "minY": -63.087,
+          "maxX": 65.357,
+          "maxY": 63.087
+        },
+        "nPads": 3
+      }
+    },
+    "U7": {
+      "fp": "TO-263-5_L10.2-W8.6-P1.70-LS14.4-BR",
+      "geom": {
+        "bodyBBox": {
+          "minX": -344.353,
+          "minY": -206.394,
+          "maxX": 275.59099999999995,
+          "maxY": 206.394
+        },
+        "fullBBox": {
+          "minX": -373.18850000000003,
+          "minY": -208.40950000000004,
+          "maxX": 275.59099999999995,
+          "maxY": 208.40950000000004
+        },
+        "nPads": 6
+      }
+    },
+    "U8": {
+      "fp": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+      "geom": {
+        "bodyBBox": {
+          "minX": -141.833,
+          "minY": -133.953,
+          "maxX": 198.8845,
+          "maxY": 133.953
+        },
+        "fullBBox": {
+          "minX": -162.99099999999999,
+          "minY": -133.953,
+          "maxX": 198.8845,
+          "maxY": 133.953
+        },
+        "nPads": 4
+      }
+    },
+    "U9": {
+      "fp": "SENSOR-TG_TSOP38236",
+      "geom": {
+        "bodyBBox": {
+          "minX": -112.30399999999999,
+          "minY": -138.858,
+          "maxX": 109.943,
+          "maxY": 60.12
+        },
+        "fullBBox": {
+          "minX": -131.496,
+          "minY": -138.858,
+          "maxX": 131.496,
+          "maxY": 60.12
+        },
+        "nPads": 3
+      }
+    },
+    "D4": {
+      "fp": "SMA_L4.3-W2.6-LS5.1-RD",
+      "geom": {
+        "bodyBBox": {
+          "minX": -117.45599999999999,
+          "minY": -59.257,
+          "maxX": 105.476,
+          "maxY": 59.249
+        },
+        "fullBBox": {
+          "minX": -125.985,
+          "minY": -59.257,
+          "maxX": 125.985,
+          "maxY": 59.249
+        },
+        "nPads": 2
+      }
+    }
+  },
+  "logs": [],
+  "durationMs": 74
+}

@@ -19,69 +19,69 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "d60367c8384cf496": {
-        "uuid": "d60367c8384cf496",
-        "title": "底座原理图",
-        "zIndex": 2
+      "84c1a8b70fff9f65": {
+        "uuid": "84c1a8b70fff9f65",
+        "title": "Board1",
+        "zIndex": 3
       }
     },
     "schematics": {
-      "ca4b2f5ee66af2dc": {
-        "uuid": "ca4b2f5ee66af2dc",
-        "name": "底座原理图",
-        "board": "d60367c8384cf496",
+      "4f5b5a6cf461da38": {
+        "uuid": "4f5b5a6cf461da38",
+        "name": "Schematic1",
+        "board": "84c1a8b70fff9f65",
         "source": "",
-        "version": "1797402988839",
-        "updateTime": 1797402988839
+        "version": "1797485731414",
+        "updateTime": 1797485731414
       }
     },
     "sheets": {
-      "7d2d761c5dd85b2b": {
-        "uuid": "7d2d761c5dd85b2b",
+      "586c73c47270db08": {
+        "uuid": "586c73c47270db08",
         "title": "01-电源与接口",
-        "schematic_uuid": "ca4b2f5ee66af2dc",
+        "schematic_uuid": "4f5b5a6cf461da38",
         "zIndex": 1,
         "source": "",
-        "version": "1797395399635",
-        "updateTime": 1797395399635
+        "version": "1797484891369",
+        "updateTime": 1797484891369
       },
-      "4f06a7a08e59c604": {
-        "uuid": "4f06a7a08e59c604",
+      "6887a15067066a56": {
+        "uuid": "6887a15067066a56",
         "title": "02-主控MCU",
-        "schematic_uuid": "ca4b2f5ee66af2dc",
+        "schematic_uuid": "4f5b5a6cf461da38",
         "zIndex": 2,
         "source": "",
-        "version": "1797395447465",
-        "updateTime": 1797395447465
+        "version": "1797484941715",
+        "updateTime": 1797484941715
       },
-      "f3c3001915aef202": {
-        "uuid": "f3c3001915aef202",
+      "9e188fd1d1722c66": {
+        "uuid": "9e188fd1d1722c66",
         "title": "03-线圈驱动",
-        "schematic_uuid": "ca4b2f5ee66af2dc",
+        "schematic_uuid": "4f5b5a6cf461da38",
         "zIndex": 3,
         "source": "",
-        "version": "1797395511940",
-        "updateTime": 1797395511940
+        "version": "1797485006057",
+        "updateTime": 1797485006057
       },
-      "c25cd9deeb8b8040": {
-        "uuid": "c25cd9deeb8b8040",
+      "1901e617f177ce43": {
+        "uuid": "1901e617f177ce43",
         "title": "04-霍尔传感",
-        "schematic_uuid": "ca4b2f5ee66af2dc",
+        "schematic_uuid": "4f5b5a6cf461da38",
         "zIndex": 4,
         "source": "",
-        "version": "1797395552937",
-        "updateTime": 1797395552937
+        "version": "1797485048662",
+        "updateTime": 1797485048662
       }
     },
     "pcbs": {
       "23647d4da74b588c": {
         "uuid": "23647d4da74b588c",
         "title": "PCB1",
-        "board": "d60367c8384cf496",
+        "board": "84c1a8b70fff9f65",
         "parent_uuid": "",
         "source": "",
-        "version": "1797424954569",
-        "updateTime": 1797424954569
+        "version": "1797487122479",
+        "updateTime": 1797487122479
       }
     },
     "panels": {

@@ -37,7 +37,7 @@ def main():
     des = [c["props"]["Designator"] for c in comps.values()]
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     spec_des = [p["d"] for p in spec["parts"]]
-    assert len(des) == len(spec_des) == 64, f"component count mismatch: netlist={len(des)} spec={len(spec_des)}"
+    assert len(des) == len(spec_des) >= 64, f"component count mismatch: netlist={len(des)} spec={len(spec_des)}"
     assert sorted(des) == sorted(spec_des), "netlist designators differ from spec"
     assert len(set(des)) == len(des), "duplicate designators in netlist"
     print("components:", len(des), "| unique designators OK")

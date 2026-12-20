@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮光 · 微潮｜薄底座 R2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f3f4ee;background:#10171c;font:14px 'Microsoft YaHei',sans-serif;display:flex;flex-direction:column;height:100dvh}
+header,footer{padding:18px clamp(16px,4vw,48px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff16}
+h1{margin:0;font-size:21px;letter-spacing:2px}small{color:#adbac1;font-size:12px}em{font:12px monospace;color:#ff9c5b;letter-spacing:2px}
+main{position:relative;flex:1;min-height:100px;overflow:hidden;background:radial-gradient(ellipse at 47% 59%,#34454e,#151e27 65%,#10171c)}
+canvas{display:block;cursor:grab}canvas:active{cursor:grabbing}nav,section{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;font-size:13px;color:#d7e1e5;border:1px solid #3a474e;border-radius:8px;background:#1b262d;padding:8px 11px;cursor:pointer}button:hover,button.on{color:#10171c;background:#d8f5ee;border-color:transparent}
+footer{background:#131d23;border-top:1px solid #ffffff12}section{margin:10px 0}p{margin:6px 0;font-size:13px;line-height:1.6;color:#d3d9dd}
+#reset{color:#ffaf79;background:transparent}#hint{color:#9cabb4}#image{margin-left:auto}
+@media(max-width:580px){header,footer{padding:10px 13px}h1{font-size:17px}button,select{font-size:12px;padding:7px 8px}small{font-size:11px}header small{display:none}#image{margin:0}section{margin:7px 0}p{font-size:12px}}
+body.photo main{height:100vh}body.photo header,body.photo footer{display:none}
+</style>
+<header><h1>浮光 · 微潮　<em>R2</em></h1><small>磁悬浮棱镜方舱　 /　原创概念示意</small><button id="pause">暂停画面</button></header>
+<main></main>
+<footer>
+<nav><button id="hero" class="on">整体</button><button id="front">正面</button><button id="side">侧面</button><button id="rear">背面</button><button id="split">分层</button><button id="detail">看鱼</button><button id="inside">底座内部</button><button id="image">切换至水母</button></nav>
+<section><select id="part"><option>透明棱镜舱</option><option>显示屏</option><option>悬浮舱体</option><option>磁悬浮底座</option></select><button id="only">单看</button><button id="hide">隐藏</button><button id="reset">显示全部（0）</button></section>
+<p id="note"></p><small id="hint">拖动旋转 · 滚轮缩放　/　尺寸为设计目标，虚像与悬浮均为模拟，未做实物验证。</small></footer>
+<script type="importmap">IMPORT_MAP</script>
+<script type="module">SCENE_SRC</script>
+<!-- LICENSE_TXT -->
+</html>

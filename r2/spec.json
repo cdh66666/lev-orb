@@ -1,0 +1,38 @@
+{
+  "revision": "R2",
+  "asOf": "2026-12-20",
+  "stage": "concept",
+  "fabricationReady": false,
+  "physicalTests": [],
+  "axes": "mm, +Y up, +Z front, origin below base center. Envelope arrays are width/depth/height.",
+  "targetsMm": {
+    "base": [58,54,12.5],
+    "podApprox": [36,34,14],
+    "opticalCubeApprox": [24,24,24],
+    "air": 6,
+    "podBottomY": 18.5,
+    "overallApprox": 57
+  },
+  "layoutAssumptionsMm": {
+    "board": [52,48,1],
+    "supportPad": 0.7,
+    "floor": 1.4,
+    "underBoard": 0.3,
+    "correctionCoil": {"count":4,"od":7.8,"height":6,"radiusToCenter":15.6},
+    "baseMagnet": {"count":4,"od":10,"height":6,"absX":13,"absZ":13},
+    "transmitter": {"od":22,"thickness":1,"topY":10.7},
+    "receiverBurial": null,
+    "lid":1.3,
+    "landingPad":0.5
+  },
+  "previewChecksMm":{"usb":1.1,"key":1.9,"deck":12.5,"air":6,"radial":0.7,"axial":0.3,"top":1.3},
+  "optics":{"type":"single reflected virtual image","tiltDeg":45,"screenCandidate":"ER-OLED0.95-2C","activeMm":[20.14,13.42],"pixels":[96,64],"contentMm":[14,10],"fpsTarget":20},
+  "payloadBudgetG":{"magnet":7,"shell":5,"display":3,"pcbAndParts":4,"receiver":2,"optics":2,"other":2},
+  "massTargetG":25,
+  "powerBudgetW":{"display":0.28,"controller":0.12,"reserve":0.20},
+  "receiverTargetW":0.6,
+  "efficiencyAssumption":0.3,
+  "inputTarget":{"volts":5,"amps":3},
+  "prototypeBudgetCny":[320,765],
+  "contest":{"track":"AI Agent","originalCase":"POV","prismChangeApproved":null,"submissionDeadline":"2027-02-12"}
+}

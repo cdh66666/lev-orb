@@ -1,0 +1,12 @@
+{
+  "name": "lev-orb-r2-preview",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node verify.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}
